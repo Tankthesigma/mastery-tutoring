@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<title>Mastery Tutoring · 微信海报</title>
+<style>
+@font-face{font-family:Geist;src:url(../assets/fonts/geist-latin-wght-normal.woff2);font-weight:100 900}
+*{box-sizing:border-box;margin:0}
+:root{--ink:#141a2a;--blue:#193da5;--paper:#f8f4e9;--rule:1.7px solid #141a2a45}
+body{background:#dde1e9;color:var(--ink);font:500 34px/1.35 Geist,'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif}
+main{position:relative;isolation:isolate;background:var(--paper);width:1080px;height:1440px;overflow:hidden;text-align:center}
+header{height:150px;border-bottom:var(--rule);margin:0 62px;display:flex;justify-content:space-between;align-items:center}
+header img{width:428px}
+header p{text-align:right;font-size:36px;font-weight:640}
+header span{display:block;font-size:29px;font-weight:500;letter-spacing:-.022em}
+.hero{height:470px;position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:24px}
+h1{font-size:100px;font-weight:680;line-height:1.14;letter-spacing:-.035em;padding-left:.45em;-webkit-text-stroke:1.6px}
+h1 span{color:var(--blue)}
+.hero p{font-size:39px;font-weight:550;letter-spacing:-.045em;line-height:1.22}
+.orbit{width:490px;height:490px;position:absolute;z-index:-1}
+#ring{top:-27px;left:-287px}
+#wave{top:7px;right:-275px}
+.subjects{margin:0 62px;border-block:var(--rule);height:165px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:9px}
+.subjects h2{color:var(--blue);font-weight:650;font-size:40px;word-spacing:4px}
+.subjects p{font-size:31px;letter-spacing:-.035em}
+.team{padding-top:54px}
+.team h2{font-weight:650;letter-spacing:-.03em;font-size:44px}
+.team p{margin-top:7px;font-size:33px;letter-spacing:-.024em}
+.scores{padding:44px 0;display:flex;margin:0 68px;justify-content:center}
+.scores div{flex:1;display:flex;align-items:baseline;gap:17px;justify-content:center}
+.scores div+div{border-left:var(--rule)}
+.scores strong{font-size:81px;color:var(--blue);line-height:1.12;font-weight:600;letter-spacing:-.065em}
+.scores span{font-size:35px;font-weight:590;letter-spacing:-.03em}
+.honors{font-size:33px;font-weight:550;line-height:1.48;letter-spacing:-.015em}
+.honors span{font-size:31px;display:block;letter-spacing:-.04em}
+footer{height:182px;position:absolute;inset:auto 0 0;color:var(--paper);background:var(--blue);display:flex;justify-content:center;flex-direction:column;align-items:center;gap:10px}
+footer h2{font-size:46px;font-weight:640;letter-spacing:-.022em}
+footer p{font-size:32px;letter-spacing:-.022em}
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <img src="../assets/mastery/stride-paper.svg" alt="Mastery Tutoring">
+    <p>K–12 线上一对一辅导<span lang="en">1-on-1 online tutoring</span></p>
+  </header>
+  <section class="hero">
+    <svg id="ring" class="orbit" viewBox="-250 -250 500 500" aria-hidden="true"></svg>
+    <svg id="wave" class="orbit" viewBox="-250 -250 500 500" aria-hidden="true"></svg>
+    <h1>上课听懂了，<br><span>一做题就卡住？</span></h1>
+    <p lang="en">It made sense in class.<br>Stuck on homework?</p>
+  </section>
+  <section class="subjects">
+    <h2>数学 · 英语 · 科学 · 历史 · 编程 · 竞赛</h2>
+    <p lang="en">Math · English · Science · History · Coding · Competitions</p>
+  </section>
+  <section class="team">
+    <h2>给你讲题的，都是年级前五的学长学姐。</h2>
+    <p lang="en">Every tutor ranks in the top five of their class.</p>
+    <div class="scores">
+      <div><span>SAT</span><strong>1600</strong></div>
+      <div><span>ACT</span><strong>36</strong></div>
+      <div><span>AP</span><strong>5</strong></div>
+    </div>
+    <div class="honors">我们中有人入围了美国化学奥赛全国赛。
+      <span lang="en">USNCO National Exam qualifier · National Merit · HOSA ILC</span>
+    </div>
+  </section>
+  <footer>
+    <h2>几年级？想补哪科？微信上跟我聊聊。</h2>
+    <p lang="en">Message me on WeChat with your grade and subject.</p>
+  </footer>
+</main>
+<script>
+for (const [i,svg] of [...document.querySelectorAll('.orbit')].entries()) {
+  const n=i?43:56;
+  const {cos,sin,PI}=Math;
+  const marks=[];
+  let art='';
+  for(let k=0;k<n;k++){
+    const u=k/(n-1),a=2*PI*u;
+    const r=i?64+65*(.5+.5*cos(a)):70;
+    const x=i?53*sin(a):146*cos(a);
+    const y=i?(u-.5)*340:146*sin(a)*cos(.87);
+    const t=i?a*.52+PI/2:Math.atan2(sin(a)*cos(.87),cos(a));
+    const ratio=i?.43:Math.hypot(cos(a),sin(a)*cos(.87));
+    art+='<ellipse cx="'+x+'" cy="'+y+'" rx="'+r*ratio+'" ry="'+r+'" transform="rotate('+t*180/PI+' '+x+' '+y+')"/>';
+    if(k===(i?34:9)||k===(i?25:50))marks.push([x+r*ratio*cos(t),y+r*ratio*sin(t)]);
+  }
+  svg.innerHTML='<g transform="rotate('+(i?33:-44)+')"><g fill="none" stroke="#193da5" stroke-width="1.65">'+art+'</g>'+marks.map(([x,y])=>'<circle cx="'+x+'" cy="'+y+'" r="11" fill="#141a2a"/>').join('')+'</g>';
+}
+</script>
+</body>
+</html>

@@ -40,3 +40,7 @@ The site build has no package dependencies and includes local fonts, licenses an
 The local [tanmayvasudeva.me](https://github.com/Tankthesigma/tanmayvasudeva.me) checkout supplied Geist, the curved card positions, and the navigation proportions. [Mohan Lab's SiteMotion](https://github.com/Tankthesigma/mohan-lab/blob/main/src/app/components/SiteMotion.tsx) and [styles](https://github.com/Tankthesigma/mohan-lab/blob/main/src/app/globals.css) informed the easing and progress line. [Motion 15.0.3](https://github.com/motiondivision/motion) is included locally with its license. The site respects reduced motion.
 
 The Stride mark follows the active palette. Folio uses Instrument Serif, Varsity uses Anton and Orbit uses Geist. Subject cards and the study notebook use [local SVG diagrams](assets/diagrams). The [Unsplash photographs](assets/credits.txt) illustrate peer learning. They do not identify Mastery tutors.
+
+## WeChat
+
+The [bilingual poster](marketing/Mastery-WeChat.png), [JPEG](marketing/Mastery-WeChat.jpg) and [caption](marketing/WeChat-caption.txt) are intended for direct sharing from the sender’s WeChat account. They are separate from the website export. Edit [the layout](marketing/wechat.html) and run `node marketing/render.cjs` with Playwright, Chrome and a Simplified Chinese font installed to regenerate both images.
