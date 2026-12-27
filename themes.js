@@ -34,7 +34,7 @@ function setColors(element, key, id = 'stride') {
 }
 
 const initialLook = new URLSearchParams(location.search);
-if (document.querySelector('meta[name="theme-color"]')) {
+if (initialLook.has('brand') && document.querySelector('meta[name="theme-color"]')) {
   const key = initialLook.get('palette');
   const logo = initialLook.get('brand');
   setColors(document.documentElement, palettes.has(key) || key === 'signature' ? key : 'midnight', brands.has(logo) ? logo : 'stride');

@@ -39,7 +39,7 @@ The session planner is local. The booking destination is intentionally blank. Co
 
 ## Homepage comparisons
 
-Each board shows the same layout across eight palettes. Compare [Folio](folio-palettes.jpg), [Varsity](varsity-palettes.jpg) and [Orbit](orbit-palettes.jpg). The same swatches are interactive in the [local site](http://127.0.0.1:4763/). The [Impeccable](https://github.com/pbakaus/impeccable) and [Emil Kowalski](https://github.com/emilkowalski/skills) references informed the visual and motion review. The original font licenses and [photograph links](../assets/credits.txt) travel with the site.
+Each board shows the same layout across eight palettes. Compare [Folio](folio-palettes.jpg), [Varsity](varsity-palettes.jpg) and [Orbit](orbit-palettes.jpg). The same swatches are interactive in the [local site](http://127.0.0.1:4763/?compare). The [Impeccable](https://github.com/pbakaus/impeccable) and [Emil Kowalski](https://github.com/emilkowalski/skills) references informed the visual and motion review. The original font licenses and [photograph links](../assets/credits.txt) travel with the site.
 
 ## Earlier midnight and gold design
 

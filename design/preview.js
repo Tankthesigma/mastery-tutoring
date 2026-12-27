@@ -16,7 +16,7 @@ function applyLook(brand, palette) {
   });
 }
 
-applyLook(brands.has(initialLook.get('brand')) ? initialLook.get('brand') : 'stride',
+if (initialLook.has('brand')) applyLook(brands.has(initialLook.get('brand')) ? initialLook.get('brand') : 'stride',
   document.documentElement.dataset.palette);
 
 // Keep the form state and scroll position intact during live comparisons.

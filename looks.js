@@ -3,7 +3,7 @@
   const root = document.documentElement;
   const readLook = () => {
     const look = new URLSearchParams(location.search).get('look');
-    return versions.includes(look) ? look : versions[0];
+    return versions.includes(look) ? look : 'orbit';
   };
   // Page background, accent ink, text, and the lighter lesson paper.
   const colors = {
@@ -18,7 +18,7 @@
   };
   const readColor = () => {
     const requested = new URLSearchParams(location.search).get('color');
-    return Object.keys(colors).find(name=>name.toLowerCase()===requested) || 'Ice';
+    return Object.keys(colors).find(name=>name.toLowerCase()===requested) || 'Paper';
   };
   function applyColor(name) {
     const [edge,accent,ink,paper,mode='dark']=colors[name];
@@ -28,6 +28,8 @@
     for (const [key,value] of Object.entries(tokens)) root.style.setProperty('--'+key,value);
     document.querySelector('meta[name="theme-color"]').content=edge;
   }
+  const params = new URLSearchParams(location.search);
+  root.toggleAttribute('data-compare', params.has('compare') && !params.has('brand'));
   root.dataset.look = readLook();
   applyColor(readColor());
   document.addEventListener('DOMContentLoaded', setup);
@@ -197,7 +199,7 @@
       move(front,[{translate:'0 0',rotate:'-6deg',zIndex:4},{translate:'24% -12%',rotate:'10deg',zIndex:4,offset:.48},
         {translate:'24% -12%',rotate:'10deg',zIndex:1,offset:.5},{translate:'0 0',rotate:'0deg',zIndex:1}],620,0,'ease-in-out');
     };
-    if (!location.search.includes('brand=') && !location.search.includes('palette=')) selectColor(readColor(),true);
+    if (!params.has('brand') && !params.has('palette')) selectColor(readColor(),true);
     else one('.compare').hidden=true;
     syncMotion();
     show(root.dataset.look,true);

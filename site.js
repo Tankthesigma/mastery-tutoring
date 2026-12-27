@@ -44,12 +44,12 @@ const subjects = [
     ['Elementary math'], ['Middle school math','Pre-algebra'], ['Algebra','Geometry','Precalculus','AP Precalculus','AP Calculus AB','AP Calculus BC']
   ]},
   {id:'science', name:'Science', paper:'#79d9b1', courses:[
-    ['Elementary science'], ['Middle school science'], ['Honors Biology','Honors Chemistry','Biology','Chemistry','AP Biology','AP Chemistry']
+    ['Elementary science'], ['Middle school science'], ['Honors Biology','Honors Chemistry','Biology','Chemistry','AP Biology','AP Chemistry','AP Physics 1','AP Physics C Mechanics','AP Physics C Electricity & Magnetism']
   ]},
   {id:'competitions',name:'Competitions',paper:'#ffda52',courses:[[],[],[],['USABO','USACO','Science Bowl','Science Olympiad','AMC 8','AMC 10']]},
   {id:'tests',name:'Test prep',paper:'#8ecaff',courses:[[],[],['SAT','ACT']]},
-  {id:'language', name:'English & Chinese', paper:'#ff8969', courses:[
-    ['Elementary reading','Elementary writing'],['Middle school English','Middle school writing'],['High school English','AP English Language','High school Chinese','AP Chinese']
+  {id:'language', name:'Languages', paper:'#ff8969', courses:[
+    ['Elementary reading','Elementary writing'],['Middle school English','Middle school writing'],['High school English','AP English Language','High school Chinese','AP Chinese','AP Latin']
   ]},
   {id:'history', name:'History & geography', paper:'#a1dbe0', courses:[
     ['Elementary history','Elementary social studies'],['Middle school history','Middle school social studies'],['High school history','AP U.S. History','AP World History','AP Human Geography']
@@ -335,6 +335,10 @@ const topics = {
   'Biology':['Cells','DNA','Ecology'],
   'Chemistry':['Atoms','Balancing equations','Moles'],
   'AP Biology':['Cell signaling','Heredity','Gene expression'],
+  'AP Physics 1':['Kinematics','Forces','Energy','Momentum'],
+  'AP Physics C Mechanics':['Motion','Work and energy','Rotational dynamics'],
+  'AP Physics C Electricity & Magnetism':['Electric fields','Circuits','Induction'],
+  'AP Latin':['Translation','Grammar','Literary analysis'],
   'AP Chemistry':['Equilibrium','Thermodynamics','Acids and bases'],
   'SAT':['Algebra & functions','Advanced math','Problem solving','Data analysis','Reading','Writing','Grammar','Vocabulary'],
   'ACT':['English','Math','Reading','Science'],
@@ -453,7 +457,8 @@ const aliases={
   'Science Olympiad':'scioly','Science Bowl':'scibowl','AMC 8':'amc8 math','AMC 10':'amc10 math',
   'AP U.S. History':'apush us history american history', 'AP Human Geography':'ap hug aphug',
   'AP Computer Science A':'ap csa apcs', 'AP Computer Science Principles':'ap csp apcsp',
-  'AP English Language':'ap lang ap english writing','AP World History':'apwh',
+  'AP English Language':'ap lang ap english writing','AP World History':'apwh whap',
+  'AP Physics C Electricity & Magnetism':'physics c em e m','AP Physics C Mechanics':'physics c mech',
   'High school Chinese':'mandarin', 'AP Chinese':'mandarin', 'Algebra':'algebra 1 algebra 2',
   'Pre-algebra':'prealgebra', 'SAT':'digital sat dsat sat math', 'ACT':'act prep'
 };
@@ -461,7 +466,7 @@ function normalize(value){
   return value.toLowerCase().replaceAll('.','').replace(/[^a-z0-9]+/g,' ').trim();
 }
 const entries=subjects.flatMap(subject=>subject.courses.flatMap((group,school)=>group.map(course=>{
-  const keywords=[course,levels[school],subject.id==='language'?(course.includes('Chinese')?'Chinese':'English'):subjectTitle(subject,school),aliases[course]||'',...topics[course]];
+  const keywords=[course,levels[school],subject.id==='language' ? 'languages '+(course.includes('Chinese')||course.includes('Latin')?course:'English') : subjectTitle(subject,school),aliases[course]||'',...topics[course]];
   if(subject.id==='cs')keywords.push('cs','coding');
   if(subject.id==='math')keywords.push('math');
   return {course,school,subject,words:normalize(keywords.join(' ')).split(' ')};

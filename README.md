@@ -1,12 +1,12 @@
 # Mastery Tutoring
 
-The [homepage](index.html) opens with Folio and the Ice palette, using the original Stride logo (C). The [angular logos](design/rise/index.html?angular) and [rounded set](design/rise/index.html) have their own previews. Trying a logo in the gallery leaves the release unchanged.
+The [homepage](index.html) opens with Orbit and the Paper palette, using the original Stride logo (C). The [angular logos](design/rise/index.html?angular) and [rounded set](design/rise/index.html) have their own previews. Trying a logo in the gallery leaves the release unchanged.
 
 ## Compare the homepages
 
-Select Folio, Varsity or Orbit in the top bar and pick a swatch. Each choice updates the address. [Varsity in Ice](http://127.0.0.1:4763/?look=varsity&color=ice) uses the midnight base. Replay returns to the top and plays the entrance. Reduced motion turns off the entrance and pointer animation.
+Open [comparison mode](http://127.0.0.1:4763/?compare) and select Folio, Varsity or Orbit in the top bar and pick a swatch. Each choice updates the address. [Varsity in Ice](http://127.0.0.1:4763/?compare&look=varsity&color=ice) uses the midnight base. Replay returns to the top and plays the entrance. Reduced motion turns off the entrance and pointer animation.
 
-[looks.js](looks.js) handles choices and animation. [looks.css](looks.css) defines each layout. The ZIP keeps the comparison controls and excludes the fictional reviews. Review all eight colors side by side for [Folio](design/folio-palettes.jpg), [Varsity](design/varsity-palettes.jpg) and [Orbit](design/orbit-palettes.jpg).
+[looks.js](looks.js) handles choices and animation. [looks.css](looks.css) defines each layout. The normal homepage hides comparison controls. The ZIP excludes fictional reviews. Review all eight colors side by side for [Folio](design/folio-palettes.jpg), [Varsity](design/varsity-palettes.jpg) and [Orbit](design/orbit-palettes.jpg).
 
 ## Local preview
 
@@ -30,9 +30,9 @@ The site build has no package dependencies and includes local fonts, licenses an
 
 - [index.html](index.html) has the main copy, navigation, FAQ and planner. [site.js](site.js) holds the courses by grade, the card fan, motion and the planner. [style.css](style.css) handles the responsive layout and reduced motion.
 - The plan stays in memory and the copy button uses the clipboard. Booking and submission are intentionally unconnected.
-- Check score claims and the draft K–5 and 6–8 offerings with the tutors before launch. Honors Chemistry, introductory coding and social studies are proposed offerings.
+- Check score claims and the draft K–5 and 6–8 offerings with the tutors before launch. Confirm the four additional AP course listings for Latin, Physics 1, Physics C Mechanics and Physics C Electricity & Magnetism. The team credentials were supplied by the site owner. National Merit recognition and HOSA ILC carry no specific award level. The program names follow [HOSA](https://hosa.org/ilc/) and the [American Chemical Society](https://www.acs.org/education/olympiad/prepare-for-exams.html).
 - [quiz.js](quiz.js) holds the six practice quizzes. The 20-second overview walks through the selected plan.
-- [reviews.js](reviews.js) shows fictional testimonials only on localhost while the real list is empty. Replace `publishedStories` with approved quotes and names before enabling reviews on the public site.
+- [reviews.js](reviews.js) shows fictional testimonials only in local comparison mode while the real list is empty. Replace `publishedStories` with approved quotes and names before enabling reviews on the public site.
 - [Design notes](design/README.md) include prompts, logo rationale and reference links. Each set has a build.mjs script that writes SVGs and the gallery catalog. PNG exports and voting sheets are snapshots.
 
 ## Motion and typography

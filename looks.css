@@ -3,7 +3,8 @@
 @font-face{font-family:Anton;src:url(assets/fonts/anton-latin-400-normal.woff2) format("woff2");font-display:swap}
 
 /* The comparison controls stay outside each design's navigation. */
-html{scroll-padding-top:48px}
+html[data-compare]{scroll-padding-top:48px}
+html:not([data-compare]) .compare{display:none}
 .compare{
   position:sticky;top:0;z-index:50;display:flex;justify-content:center;
   align-items:stretch;gap:16px;background:#131417;color:#eef3ff;
@@ -199,7 +200,7 @@ header .primary{font-weight:520}
   .replay:before,.colors:before{left:-4px}
 }
 @media(max-width:740px){
-  html{scroll-padding-top:91px}
+  html[data-compare]{scroll-padding-top:91px}
   .compare{display:grid;grid-template-columns:auto 44px;gap:0 10px}
   .colors{order:3;grid-column:1/-1}
   .colors:before{display:none}

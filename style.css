@@ -469,3 +469,21 @@ figcaption span{color:var(--muted);font-size:14px}
   #pages button{width:25px}
   .pager{gap:6px}
 }
+
+/* The credentials describe the team. Individual tutors share the class-rank requirement. */
+.tutor-story{align-items:start;grid-template-columns:.9fr 1.1fr}
+.tutor-copy .tutor-intro{margin:1em 0 1.3em;max-width:50ch}
+.record{margin:0;font-size:clamp(16px,1.19vw,20px);line-height:1.45;letter-spacing:-.018em}
+.record>div{display:grid;grid-template-columns:26% 1fr;gap:5px 12px;padding-block:1em;border-top:1px solid var(--line)}
+.record dt{grid-area:1/1;font-weight:650;color:var(--accent)}
+.record dd{grid-column:2;margin:0;font-weight:465;text-wrap:pretty}
+.ap-record{border-top:1px solid var(--line)}
+.ap-record summary{font-size:clamp(18px,1.38vw,24px);padding:15px 0;gap:10px}
+.ap-record p{line-height:1.55;color:var(--muted);margin:0 0 20px;font-weight:425}
+@media(min-width:801px){
+  .tutor-story .study-art{position:sticky;top:12vh;aspect-ratio:.9;width:100%}
+}
+@media(max-width:1100px){
+  .record>div{display:block}
+  .record dd{margin-top:5px}
+}
