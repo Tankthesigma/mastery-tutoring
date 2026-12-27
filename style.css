@@ -66,7 +66,6 @@ header .pill{height:3.1em;padding:0 1.42em;gap:13px}
 h3{font-size:clamp(26px,2.35vw,42px);letter-spacing:-.055em;line-height:1.1}
 .label{color:var(--accent);font:650 clamp(14px,1.12vw,20px)/1.4 "Google Sans",Arial,sans-serif;letter-spacing:0;display:flex;align-items:center;gap:10px;margin-bottom:23px}
 
-/* Two-column section and ruled lists adapted from tanmayvasudeva.me. */
 .split{display:grid;grid-template-columns:39% minmax(0,1fr);gap:7vw;align-items:start}
 .answers p,dialog p{font-weight:440;line-height:1.55;font-size:clamp(16px,1.28vw,22px);margin-top:16px;letter-spacing:-.023em;max-width:52ch;text-wrap:pretty}
 details{border-bottom:1px solid var(--line)}

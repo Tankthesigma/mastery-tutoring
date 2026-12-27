@@ -37,7 +37,7 @@ The site build has no package dependencies and includes local fonts, licenses an
 
 ## Motion and typography
 
-The local [tanmayvasudeva.me](https://github.com/Tankthesigma/tanmayvasudeva.me) checkout supplied Geist, the curved card positions, and the navigation proportions. [Mohan Lab's SiteMotion](https://github.com/Tankthesigma/mohan-lab/blob/main/src/app/components/SiteMotion.tsx) and [styles](https://github.com/Tankthesigma/mohan-lab/blob/main/src/app/globals.css) informed the easing and progress line. [Motion 15.0.3](https://github.com/motiondivision/motion) is included locally with its license. The site respects reduced motion.
+The site respects reduced motion preferences and includes a local copy of [Motion 15.0.3](https://github.com/motiondivision/motion) with its license.
 
 The Stride mark follows the active palette. Folio uses Instrument Serif, Varsity uses Anton and Orbit uses Geist. Subject cards and the study notebook use [local SVG diagrams](assets/diagrams). The [Unsplash photographs](assets/credits.txt) illustrate peer learning. They do not identify Mastery tutors.
 
