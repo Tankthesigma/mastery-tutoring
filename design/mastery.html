@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mastery Tutoring • Six logos</title>
+<link rel="stylesheet" href="../style.css">
+<script src="../assets/mastery.js"></script>
+<script src="../themes.js"></script>
+<style>
+body{margin:0;background:#101013;color:white}
+main{max-width:1060px;margin:auto;container-type:inline-size}
+#logos{display:grid;grid-template-columns:repeat(2,1fr);gap:.6cqw;padding:.6cqw}
+a{display:flex;flex-direction:column;justify-content:center;align-items:center;position:relative;isolation:isolate;height:42cqw;overflow:hidden;color:var(--ink);background:var(--edge)}
+a:before,a:after{content:'';position:absolute;inset:0;z-index:-1;pointer-events:none}
+a:before{background:radial-gradient(ellipse at center,var(--glow) 0%,transparent 70%);transform:translateY(2cqw)}
+a:after{background:radial-gradient(ellipse 63% 36% at center,color-mix(in srgb,var(--accent) 26%,transparent),transparent 70%);transform:rotate(-35deg) scale(1.4) translateY(-2cqw);opacity:.47}
+#logos .symbol{width:17cqw;fill:var(--accent);overflow:visible;transition:transform .4s}
+#logos a:hover .symbol{transform:translateY(-.8cqw)}
+#logos .letters{width:38cqw;height:9.2cqw;overflow:visible}
+.stack{display:grid;justify-items:center;gap:1.5cqw;margin-top:2cqw}
+small{position:absolute;top:2.4cqw;left:2.4cqw;font-size:2cqw;line-height:1;letter-spacing:.01em;font-weight:600;border:1px solid color-mix(in srgb,currentColor 40%, transparent);border-radius:50%;width:4.2cqw;height:4.2cqw;display:grid;place-items:center}
+[data-logo=peak] .symbol{transform:scale(1.13)}
+[data-logo=owl] .symbol{transform:scale(.98)}
+[data-logo=folio] .symbol{transform:scale(.95)}
+</style>
+</head>
+<body>
+<main><div id="logos"></div></main>
+<script>
+for(const [id,[label,mark,letters,width]] of brands) {
+  const a=document.createElement('a');
+  const code=logoLetters[document.querySelector('#logos').childElementCount];
+  a.href='compare.html?brand='+id+'&palette=signature';
+  a.setAttribute('aria-label',code+' · '+label+' · Mastery Tutoring');
+  a.dataset.logo=id;
+  setColors(a,'signature',id);
+  // Center the descriptor when the symbol sits above a two-line wordmark.
+  const offset = {folio:37,varsity:14,owl:27}[id] || 0;
+  const centered = letters.replace('<path fill="var(--accent)"', '<path transform="translate('+offset+' 0)" fill="var(--accent)"');
+  a.innerHTML=`<small>${code}</small>
+    <div class="stack"><svg aria-hidden="true" class="symbol" viewBox="0 0 100 100">${mark}</svg>
+    <svg aria-hidden="true" class="letters" viewBox="105 0 ${width-105} 100">${centered}</svg></div>`;
+  document.querySelector('#logos').append(a);
+}
+</script>
+</body>
+</html>

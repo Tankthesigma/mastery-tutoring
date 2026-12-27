@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 180" fill="none" stroke="#091532" stroke-width="3">
+ <defs><clipPath id="left"><circle cx="83" cy="90" r="68"/></clipPath><pattern id="hatch" width="8" height="8" patternTransform="rotate(40)" patternUnits="userSpaceOnUse"><rect width="8" height="8" fill="#cebcff" stroke="none"/><path d="M0 0V8" stroke="#6446ab"/></pattern></defs>
+ <circle cx="83" cy="90" r="68"/>
+ <circle cx="157" cy="90" r="68" fill="url(#hatch)" clip-path="url(#left)"/>
+ <circle cx="157" cy="90" r="68"/>
+</svg>

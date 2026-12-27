@@ -1,0 +1,62 @@
+body{height:100dvh;display:flex;overflow:hidden;background:#f5f6fa;color:#15223a;--line:#dce1eb}
+aside{flex:0 0 clamp(270px,24vw,360px);overflow-y:auto;display:flex;flex-direction:column;justify-content:safe center;gap:clamp(12px,2svh,24px);padding:16px clamp(16px,1.7vw,26px);border-right:1px solid var(--line)}
+h1{font-size:clamp(26px,2.35vw,38px)}
+h2{font-size:14px;font-weight:620;letter-spacing:-.02em;display:flex;justify-content:space-between;margin-bottom:12px}
+output{color:#5c6a81;font-weight:500}
+#swatches{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}
+#swatches button{display:grid;gap:4px;font-size:12px;font-weight:560;color:#344159}
+.sample{height:clamp(30px,4.75svh,46px);border-radius:10px;background:linear-gradient(110deg,var(--edge) 41%,var(--accent) 42% 71%,var(--ink) 72%);border:1px solid #17285014}
+#swatches button[aria-pressed=true] .sample{box-shadow:0 0 0 2px white,0 0 0 4px #15223a}
+#swatches button[aria-pressed=true]{color:#101e38;font-weight:720}
+#names,.controls{display:grid;gap:8px}
+#names button{display:flex;align-items:center;gap:5%;padding:5px 12px;border-radius:12px;border:1px solid var(--line);color:var(--muted);background:var(--base);font-size:12px;text-align:left;font-weight:560}
+#names button[aria-pressed=true]{border-color:var(--accent);box-shadow:inset 0 0 0 1.2px var(--accent)}
+#names .lockup{container-type:inline-size;width:80%;max-width:205px}
+#names button:hover,.sample:hover{outline:1px solid #7186a1}
+#names button{min-height:clamp(40px,6svh,60px)}
+.controls .pill{font-size:14px;height:3.15em;gap:8px;letter-spacing:-.015em}
+.controls .primary{background:#142340}
+main{flex:1;min-width:0;display:grid;grid-template-columns:100%;grid-template-rows:100%}
+.toolbar,.settings,.pane:last-child,.paired aside{display:none}
+.viewport{height:100%;overflow:hidden;position:relative}
+iframe{border:none;width:100%;height:100%;display:block;background:#fff;transform-origin:0 0}
+.paired main{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:auto 1fr;gap:1px;background:var(--line)}
+.paired .pane{min-height:0;display:grid;grid-template-rows:auto minmax(0,1fr)}
+.paired .toolbar,.paired .settings{display:flex;align-items:center;justify-content:space-between;padding:10px 20px;gap:8px;letter-spacing:-.02em;font-size:14px;font-weight:600}
+.toolbar{grid-column:1/-1;background:#f5f6fa}
+.toolbar label{display:flex;align-items:center;gap:7px;cursor:pointer}
+.toolbar input{width:16px;height:16px;accent-color:#142340}
+.settings{background:var(--base);color:var(--ink)}
+.settings:before{content:'';width:17px;height:17px;background:var(--accent);border-radius:50%}
+.settings a{margin-left:auto;color:var(--accent)}
+select{background:transparent;border:none;border-radius:6px;padding:6px 4px}
+select option{background:var(--base);color:var(--ink)}
+@media(max-width:810px){
+  body:not(.paired){display:block;overflow:auto}
+  aside{display:grid;gap:14px;padding:15px;border:0}
+  h1,h2,#names button>span:first-child{display:none}
+  #swatches{display:flex;justify-content:space-between;gap:6px}
+  #swatches button{flex:1;font-size:0;gap:0}
+  .sample{height:31px;border-radius:9px}
+  section:first-of-type h2{display:flex;margin-bottom:9px}
+  #names{grid-template-columns:repeat(2,minmax(0,1fr));gap:5px}
+  #names button{min-height:34px;padding:5px 10px}
+  #names .lockup{width:100%;max-width:175px}
+  .controls{display:contents}
+  .controls .pill{padding:0 8px;height:37px;font-size:13px}
+  aside{grid-template-columns:repeat(2,minmax(0,1fr))}
+  aside section{grid-column:1/-1}
+  body:not(.paired) main{height:max(710px,100svh)}
+  .paired main{grid-template-columns:100%;grid-template-rows:auto repeat(2,minmax(0,1fr))}
+  .paired .toolbar,.paired .settings{padding:5px 10px;font-size:13px}
+  .toolbar select{max-width:36%;font-size:12px}
+  .toolbar label{gap:3px;font-size:11px}
+}
+
+.original{width:100%;border-radius:9px;padding:6px 12px;border:1px solid #bcc5d3;font-size:13px;font-weight:600;margin-bottom:10px}
+.original[aria-pressed=true]{color:white;background:#142340;border-color:#142340}
+#names button[data-palette=signature]{background:var(--sky)}
+#names button[aria-pressed=true]{outline:2px solid #162039;outline-offset:1px}
+#names .lockup{display:flex;justify-content:center}
+#names .wordmark{max-height:clamp(35px,5.5svh,54px)}
+@media(max-width:810px){#names .wordmark{max-height:31px}}

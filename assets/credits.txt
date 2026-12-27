@@ -1,0 +1,18 @@
+Photography, used under the Unsplash License (https://unsplash.com/license)
+Chidera Faustina Okeke, peers.jpg
+https://unsplash.com/photos/two-women-studying-together-at-a-table-with-laptop-2FDdgn0-W_o
+Jaykumar Bherwani, library.jpg
+https://unsplash.com/photos/students-studying-together-at-a-long-table-Dg8WzlOE1as
+Motion, https://github.com/motiondivision/motion (see vendor/motion-LICENSE.md)
+Geist, https://github.com/vercel/geist-font (see fonts/geist-LICENSE.txt)
+
+Additional photographs under the Unsplash License
+partners.jpg
+https://unsplash.com/photos/two-women-studying-together-at-a-table-EYkx28n9Gi0
+writing.jpg
+https://unsplash.com/photos/young-woman-studying-at-a-desk-with-an-open-book-9UvFJI2zv50
+
+Anton and Instrument Serif, distributed by Fontsource
+https://fontsource.org/fonts/anton
+https://fontsource.org/fonts/instrument-serif
+See fonts/anton-LICENSE.txt and fonts/instrument-serif-LICENSE.txt

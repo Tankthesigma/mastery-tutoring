@@ -1,0 +1,42 @@
+# Mastery Tutoring
+
+The [homepage](index.html) opens with Folio and the Ice palette, using the original Stride logo (C). The [angular logos](design/rise/index.html?angular) and [rounded set](design/rise/index.html) have their own previews. Trying a logo in the gallery leaves the release unchanged.
+
+## Compare the homepages
+
+Select Folio, Varsity or Orbit in the top bar and pick a swatch. Each choice updates the address. [Varsity in Ice](http://127.0.0.1:4763/?look=varsity&color=ice) uses the midnight base. Replay returns to the top and plays the entrance. Reduced motion turns off the entrance and pointer animation.
+
+[looks.js](looks.js) handles choices and animation. [looks.css](looks.css) defines each layout. The ZIP keeps the comparison controls and excludes the fictional reviews. Review all eight colors side by side for [Folio](design/folio-palettes.jpg), [Varsity](design/varsity-palettes.jpg) and [Orbit](design/orbit-palettes.jpg).
+
+## Local preview
+
+From this folder, use one command pair at a time or start the servers in separate terminals.
+
+```sh
+node build.mjs
+python3 -m http.server 4763 --bind 127.0.0.1 --directory dist
+```
+
+```sh
+node design/studio.mjs
+python3 -m http.server 4771 --bind 127.0.0.1 --directory studio
+```
+
+[Release](http://127.0.0.1:4763/) · [Logo studio](http://127.0.0.1:4771/design/rise/index.html?angular)
+
+The site build has no package dependencies and includes local fonts, licenses and artwork. The comparison site includes both logo sets. Run `node package.mjs` for the upload archive. It removes the local review fixtures from `Mastery-Tutoring-site.zip`.
+
+## Editing and review
+
+- [index.html](index.html) has the main copy, navigation, FAQ and planner. [site.js](site.js) holds the courses by grade, the card fan, motion and the planner. [style.css](style.css) handles the responsive layout and reduced motion.
+- The plan stays in memory and the copy button uses the clipboard. Booking and submission are intentionally unconnected.
+- Check score claims and the draft K–5 and 6–8 offerings with the tutors before launch. Honors Chemistry, introductory coding and social studies are proposed offerings.
+- [quiz.js](quiz.js) holds the six practice quizzes. The 20-second overview walks through the selected plan.
+- [reviews.js](reviews.js) shows fictional testimonials only on localhost while the real list is empty. Replace `publishedStories` with approved quotes and names before enabling reviews on the public site.
+- [Design notes](design/README.md) include prompts, logo rationale and reference links. Each set has a build.mjs script that writes SVGs and the gallery catalog. PNG exports and voting sheets are snapshots.
+
+## Motion and typography
+
+The local [tanmayvasudeva.me](https://github.com/Tankthesigma/tanmayvasudeva.me) checkout supplied Geist, the curved card positions, and the navigation proportions. [Mohan Lab's SiteMotion](https://github.com/Tankthesigma/mohan-lab/blob/main/src/app/components/SiteMotion.tsx) and [styles](https://github.com/Tankthesigma/mohan-lab/blob/main/src/app/globals.css) informed the easing and progress line. [Motion 15.0.3](https://github.com/motiondivision/motion) is included locally with its license. The site respects reduced motion.
+
+The Stride mark follows the active palette. Folio uses Instrument Serif, Varsity uses Anton and Orbit uses Geist. Subject cards and the study notebook use [local SVG diagrams](assets/diagrams). The [Unsplash photographs](assets/credits.txt) illustrate peer learning. They do not identify Mastery tutors.

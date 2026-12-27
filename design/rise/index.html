@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mastery Tutoring · 10 logo ideas</title>
+<link rel="icon" href="../edge/G-spire/mark-ice.svg">
+<style>
+@font-face{font-family:Geist;src:url(../../assets/fonts/geist-latin-wght-normal.woff2)}
+*{box-sizing:border-box}
+body{margin:0;background:#080e24;color:#f4f8ff;font:500 15px Geist,Arial,sans-serif;letter-spacing:-.025em}
+main{width:min(94%,1550px);margin:0 auto;padding:5vh 0}
+header,.controls,.row,nav,footer{display:flex;align-items:center;flex-wrap:wrap;gap:12px}
+header,footer,.row{justify-content:space-between}
+h1,h2{margin:0;line-height:1.1;letter-spacing:-.055em;font-weight:620}
+h1{font-size:clamp(26px,3vw,52px)}
+p{color:#bdc6db;margin:8px 0 0}
+button,a,select{font:inherit;letter-spacing:inherit;color:inherit;background:#182744;padding:10px 17px;border-radius:32px;border:0;text-decoration:none;cursor:pointer}
+button:hover,a:hover,select:hover{background:#294064}
+button:focus-visible,a:focus-visible{outline:3px solid #ffc31c}
+nav{background:#182744;padding:4px;border-radius:28px;gap:0}
+nav button{background:none;padding:7px 14px}
+nav button[aria-pressed=true],.primary{background:#80dfff;color:#080e24}
+.primary:hover{background:#aff0ff}
+#board{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin:30px 0 20px}
+[data-color=cobalt]{--bg:white;--fg:#081e4d}
+[data-color=midnight]{--bg:#132240;--fg:#f4f8ff}
+[data-color=blush]{--bg:#ffdaea;--fg:#410d36}
+[data-color=black]{--bg:#fff;--fg:#111}
+[data-color=white]{--bg:#111;--fg:#fff}
+.tile,.display{background:var(--bg);color:var(--fg);border-radius:17px}
+.tile{position:relative;display:flex;align-items:center;justify-content:center;aspect-ratio:1.08;width:100%;padding:0;transition:transform .2s}
+.tile:hover{background:var(--bg);transform:translateY(-4px)}
+.id{position:absolute;left:7%;top:6%;font-weight:650;font-size:clamp(14px,1.2vw,21px);opacity:.65;font-variant-numeric:tabular-nums}
+.tile img{width:85%;height:62%;object-fit:contain;margin-top:5%}
+[data-view=mark] .tile img{width:71%;height:50%}
+[data-view=horizontal] .tile img{width:91%}
+footer span{color:#bdc6db}
+dialog{width:min(94%,610px);padding:20px;border:1px solid #324567;border-radius:25px;background:#080e24;color:white}
+dialog::backdrop{background:#02071ccc;backdrop-filter:blur(6px)}
+.display{display:grid;justify-items:center;gap:20px;margin:16px 0;padding:4%}
+.display>img{width:86%;height:min(32vh,270px);object-fit:contain}
+.display>img+img{width:72%;height:auto}
+.display .row{align-items:end;gap:25px}
+.row img{object-fit:contain}
+@media(max-width:1050px){#board{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:690px){#board{grid-template-columns:1fr 1fr;gap:7px;margin:18px 0}.controls{gap:6px}button,a,select{padding:10px 12px;font-size:14px}nav button{padding:7px 9px}main{padding:24px 0}.tile{border-radius:11px}dialog{padding:13px}.display{gap:10px}}
+@media(prefers-reduced-motion:reduce){.tile{transition:none}}
+.angular{--bg:#101b38;--fg:#f4f8ff}
+.angular[data-color=black],.angular[data-color=cobalt]{--bg:white;--fg:#131d33}
+.angular .tile{border:1px solid #808ca533}
+.angular .tile img{height:66%}
+.angular[data-view=mark] .tile img{height:46%}
+.angular .display>img:first-child{height:min(25vh,260px)}
+.angular .display>img+img{width:48%}
+#swatches{gap:8px;margin:0 0 14px;justify-content:center}
+#swatches:empty{display:none}
+#swatches button{width:27px;height:27px;padding:0;border:1px solid #ffffff66}
+#swatches button[aria-pressed=true]{outline:2px solid white;outline-offset:2px}
+@media(max-width:690px){.angular .tile img{height:62%}#swatches button{width:25px;height:25px}}
+</style>
+<script src="options.js"></script>
+<script src="../edge/options.js"></script>
+</head>
+<body data-color="cobalt" data-view="stacked">
+<main>
+<header>
+<div><h1>Mastery Tutoring</h1><p>Pick a logo to see it up close or try it on the site.</p></div>
+<div class="controls">
+<a id="switch" href="?angular">See angular logos ↗</a>
+<nav aria-label="Logo layout"><button data-type="stacked" aria-pressed="true">Stacked</button><button data-type="mark" aria-pressed="false">Mark</button><button data-type="horizontal" aria-pressed="false">Header</button></nav>
+<select aria-label="Logo color"><option value="cobalt">Cobalt</option><option value="midnight">Midnight</option><option value="blush">Blush</option><option value="black">Black</option><option value="white">White</option></select>
+</div>
+</header>
+<div id="board"></div>
+<footer><span>10 designs &nbsp; / &nbsp; 01–10</span><div class="controls"><a href="Mastery-10.png" download>Save voting sheet</a><a class="primary" href="../Mastery-10.zip" download>Get all logos ↓</a></div></footer>
+</main>
+<dialog aria-labelledby="name"><div class="row"><h2 id="name"></h2><button id="close" aria-label="Close">✕</button></div>
+<div class="display"><img alt="Stacked logo"><img alt="Header logo"><div class="row" aria-label="Small sizes"><img width="16" height="16" alt="16 pixels"><img width="32" height="32" alt="32 pixels"><img width="64" height="64" alt="64 pixels"></div></div>
+<div id="swatches" class="controls"></div>
+<div class="row"><div class="controls"><button id="prev" aria-label="Previous">←</button><button id="next" aria-label="Next">→</button></div><a id="save" download>Save SVG</a><a id="site" class="primary" target="_blank">Try on site ↗</a></div>
+</dialog>
+<script>
+const $ = s=>document.querySelector(s);
+const modal=$('dialog'), state=document.body.dataset;
+const angular=new URLSearchParams(location.search).has('angular');
+const collection=angular?edges:marks;
+if(angular){
+ document.body.classList.add('angular');
+ document.title='Mastery Tutoring · Angular logos';
+ state.color='mixed';
+ $('select').replaceChildren(new Option('All colors','mixed'));
+ for(const color of Object.keys(tones)) $('select').add(new Option(color[0].toUpperCase()+color.slice(1),color));
+ $('#switch').textContent='See original logos ↗';
+ $('#switch').href='index.html';
+ $('footer span').textContent='10 designs　 /　 A–J';
+ $('footer a').href='../edge/Mastery-A-J.png';
+ $('footer a.primary').href='../Mastery-A-J.zip';
+}
+let current=0;
+const ink=item=>state.color==='mixed'?item.color:state.color;
+const source=(item,type=state.view)=> (angular?'../edge/':'')+item.folder+'/'+type+'-'+ink(item)+'.svg';
+function draw(){
+ $('#board').replaceChildren(...collection.map((item,i)=>{
+  const tile=document.createElement('button');
+  tile.className='tile';
+  tile.innerHTML='<span class="id">'+item.id+'</span><img src="'+source(item)+'" alt="'+item.name+'">';
+  tile.onclick=()=>show(i);
+  return tile;
+ }));
+}
+function show(index){
+ current=(index+collection.length)%collection.length;
+ const item=collection[current];
+ $('#name').textContent=item.id+' / '+item.name;
+ document.querySelectorAll('.display img').forEach((img,i)=>img.src=source(item,['stacked','horizontal'][i]||'mark'));
+ $('#save').href=source(item);
+ $('#save').download=item.folder+'-'+state.view+'-'+ink(item)+'.svg';
+ $('#site').href='../../index.html?mark='+item.id+'&palette='+(['white','black'].includes(state.color)?'midnight':state.color);
+ if(angular){
+   $('#site').href='../../index.html?mark='+item.id+'&tone='+ink(item)+'&palette='+(['cobalt','black'].includes(ink(item))?'cobalt':'midnight');
+   $('#swatches').replaceChildren(...Object.entries(tones).map(([color,hex])=>{
+    const swatch=document.createElement('button');
+    swatch.title=color;
+    swatch.setAttribute('aria-label',color);
+    swatch.setAttribute('aria-pressed',String(color===ink(item)));
+    swatch.style.background=hex;
+    swatch.onclick=()=>{state.color=color;$('select').value=color;draw();show(current)};
+    return swatch;
+   }));
+  }
+  if(!modal.open) modal.showModal();
+}
+$('#prev').onclick=()=>show(current-1);
+$('#next').onclick=()=>show(current+1);
+$('#close').onclick=()=>modal.close();
+modal.onkeydown=e=>{if(e.key==='ArrowRight')show(current+1);if(e.key==='ArrowLeft')show(current-1)};
+$('select').onchange=e=>{state.color=e.target.value;draw()};
+document.querySelectorAll('nav button').forEach(button=>button.onclick=()=>{
+ state.view=button.dataset.type;
+ document.querySelectorAll('nav button').forEach(b=>b.setAttribute('aria-pressed',String(b===button)));
+ draw();
+});
+draw();
+</script>
+</body>
+</html>

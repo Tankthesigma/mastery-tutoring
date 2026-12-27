@@ -1,0 +1,9 @@
+.DS_Store
+dist/
+
+studio/
+/Mastery-Tutoring-site.zip
+/*.bundle
+node_modules/
+.env
+.env.*
