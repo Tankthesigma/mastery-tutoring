@@ -2,6 +2,12 @@
 
 The [homepage](index.html) opens with Orbit and the Paper palette, using the original Stride logo (C). The [angular logos](design/rise/index.html?angular) and [rounded set](design/rise/index.html) have their own previews. Trying a logo in the gallery leaves the release unchanged.
 
+## View or publish the website
+
+For a quick preview, download the repository as a ZIP (GitHub **Code → Download ZIP**), extract it, then open `index.html` in your browser. The local server instructions below are recommended for the most accurate preview.
+
+For the public build, a repository administrator or maintainer must open **Settings → Pages**, set **Build and deployment → Source** to **GitHub Actions**, and run the **Publish Mastery Tutoring** workflow from `main`. It builds and packages only the release website (not the design studio or fictional review fixtures). The public address will be `https://tankthesigma.github.io/mastery-tutoring/` once deployment succeeds.
+
 ## Compare the homepages
 
 Open [comparison mode](http://127.0.0.1:4763/?compare) and select Folio, Varsity or Orbit in the top bar and pick a swatch. Each choice updates the address. [Varsity in Ice](http://127.0.0.1:4763/?compare&look=varsity&color=ice) uses the midnight base. Replay returns to the top and plays the entrance. Reduced motion turns off the entrance and pointer animation.
@@ -29,7 +35,7 @@ The site build has no package dependencies and includes local fonts, licenses an
 ## Editing and review
 
 - [index.html](index.html) has the main copy, navigation, FAQ and planner. [site.js](site.js) holds the courses by grade, the card fan, motion and the planner. [style.css](style.css) handles the responsive layout and reduced motion.
-- The plan stays in memory and the copy button uses the clipboard. Booking and submission are intentionally unconnected.
+- The plan and consultation draft stay in memory; their copy buttons use the clipboard. Consultation requests are not sent and sessions are not booked yet. Connect a team-approved contact or scheduling URL before accepting reservations through the website. Confirm the $35/hour rate before publishing.
 - Check score claims and the draft K–5 and 6–8 offerings with the tutors before launch. Confirm the four additional AP course listings for Latin, Physics 1, Physics C Mechanics and Physics C Electricity & Magnetism. The team credentials were supplied by the site owner. National Merit recognition and HOSA ILC carry no specific award level. The program names follow [HOSA](https://hosa.org/ilc/) and the [American Chemical Society](https://www.acs.org/education/olympiad/prepare-for-exams.html).
 - [quiz.js](quiz.js) holds the six practice quizzes. The 20-second overview walks through the selected plan.
 - [reviews.js](reviews.js) shows fictional testimonials only in local comparison mode while the real list is empty. Replace `publishedStories` with approved quotes and names before enabling reviews on the public site.
@@ -44,3 +50,4 @@ The Stride mark follows the active palette. Folio uses Instrument Serif, Varsity
 ## WeChat
 
 The [bilingual poster](marketing/Mastery-WeChat.png), [JPEG](marketing/Mastery-WeChat.jpg) and [caption](marketing/WeChat-caption.txt) are intended for direct sharing from the sender’s WeChat account. They are separate from the website export. Edit [the layout](marketing/wechat.html) and run `node marketing/render.cjs` with Playwright, Chrome and a Simplified Chinese font installed to regenerate both images.
+
