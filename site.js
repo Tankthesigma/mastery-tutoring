@@ -671,3 +671,61 @@ if(window.Motion && !reduced.matches){
     if(!reduced.matches)animate(el,{opacity:[0,1],y:[24,0]},{ease,duration:.58});
   });
 }
+
+
+// Consultation requests remain local until a real booking destination is configured.
+const consultation=$('#consultation');
+const consultationForm=$('#consult-form');
+const consultationDraft=$('#consult-draft');
+const consultationInterest=$('#consult-interest');
+const consultationMessage=$('#consult-message');
+function showConsultationForm(){
+  consultationForm.hidden=false;
+  consultationDraft.hidden=true;
+  consultation.setAttribute('aria-labelledby','consult-title');
+}
+document.querySelectorAll('[data-consult]').forEach(button=>{
+  button.onclick=()=>{
+    closeMenus();
+    showConsultationForm();
+    if(button.dataset.consult) consultationInterest.value=button.dataset.consult;
+    consultation.showModal();
+    consultation.scrollTop=0;
+    $('#consult-grade').focus({preventScroll:true});
+  };
+});
+$('#consult-close').onclick=()=>consultation.close();
+consultation.addEventListener('click',event=>{
+  if(event.target!==consultation)return;
+  const r=consultation.getBoundingClientRect();
+  if(event.clientX<r.left||event.clientX>r.right||event.clientY<r.top||event.clientY>r.bottom)consultation.close();
+});
+consultationForm.onsubmit=event=>{
+  event.preventDefault();
+  const school=$('#consult-grade').value;
+  const interest=consultationInterest.value;
+  const goal=$('#consult-goal').value.trim();
+  consultationMessage.value=[
+    'Hi! I’d like to arrange a free consultation with Mastery Tutoring.',
+    school&&'School level: '+school,
+    interest&&'Area of interest: '+interest,
+    goal&&'What I’d like to discuss: '+goal
+  ].filter(Boolean).join('\n\n');
+  consultationForm.hidden=true;
+  consultationDraft.hidden=false;
+  consultation.setAttribute('aria-labelledby','consult-draft-title');
+  $('#consult-status').textContent='No consultation has been booked or request sent.';
+  consultation.scrollTop=0;
+  $('#consult-copy').focus({preventScroll:true});
+};
+$('#consult-edit').onclick=()=>{showConsultationForm();$('#consult-goal').focus()};
+$('#consult-copy').onclick=async()=>{
+  try {
+    await navigator.clipboard.writeText(consultationMessage.value);
+    $('#consult-status').textContent='Request copied. You can share it with your tutor.';
+  } catch {
+    consultationMessage.focus();
+    consultationMessage.select();
+    $('#consult-status').textContent='Select and copy the request above.';
+  }
+};
