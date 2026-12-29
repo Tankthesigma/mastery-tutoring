@@ -19,6 +19,7 @@
   <!-- End design preview -->
   <script src="reviews.js" defer></script>
   <script src="assets/vendor/motion.js" defer></script>
+  <script src="consultation-config.js" defer></script>
   <script src="site.js" defer></script>
   <script src="quiz.js" defer></script>
 </head>
@@ -157,40 +158,78 @@
     </div>
   </section>
   <section id="tutors" aria-labelledby="tutor-title">
-    <div class="section tutor-story">
-      <div class="study-art">
-        <img src="assets/library.jpg" width="1250" height="833" alt="Students working around a library table" loading="lazy">
+    <div class="section team-section">
+      <div class="team-intro">
+        <h2 id="tutor-title">Meet your tutors.</h2>
+        <p class="tutor-intro">Four accomplished student tutors with firsthand experience in the subjects, exams and competitions they teach.</p>
       </div>
-      <div class="tutor-copy">
-        <h2 id="tutor-title">Our tutors</h2>
-        <p class="tutor-intro">Learn with accomplished student tutors who have firsthand experience with the classes, exams and competitions they teach. Here’s what our team has achieved.</p>
-        <dl class="record">
-          <div>
-            <dt>Academics</dt>
-            <dd>Top 1% class rank and National Merit recognition</dd>
-            <dd>1550+ SAT scores, with perfect standardized-test scores represented on our team</dd>
+      <div class="tutor-grid" aria-label="Mastery tutors">
+        <article class="tutor-card">
+          <div class="tutor-photo"><img src="assets/tutors/ezra.webp" alt="Ezra Weng" width="400" height="400" loading="lazy"></div>
+          <h3>Ezra Weng</h3>
+        </article>
+        <article class="tutor-card">
+          <div class="tutor-photo"><img src="assets/tutors/tanmay.webp" alt="Tanmay Vasudeva" width="800" height="800" loading="lazy"></div>
+          <h3>Tanmay Vasudeva</h3>
+        </article>
+        <article class="tutor-card">
+          <div class="tutor-photo tutor-photo-matthew"><img src="assets/tutors/matthew.webp" alt="Matthew Chen" width="1786" height="2048" loading="lazy"></div>
+          <h3>Matthew Chen</h3>
+        </article>
+        <article class="tutor-card">
+          <div class="tutor-photo tutor-photo-caroline"><img src="assets/tutors/caroline.webp" alt="Caroline Liu" width="1024" height="978" loading="lazy"></div>
+          <h3>Caroline Liu</h3>
+        </article>
+      </div>
+      <div class="team-achievements" aria-labelledby="achievement-title">
+        <div class="achievement-heading">
+          <h3 id="achievement-title">Our team’s achievements.</h3>
+          <p>Collective awards and qualifications across science, mathematics, coding and writing.</p>
+        </div>
+        <div class="award-grid">
+          <div class="award-card award-feature">
+            <span class="award-field">UIL Science</span>
+            <strong>State champions</strong>
+            <p>Top 3 in Biology</p>
           </div>
-          <div>
-            <dt>Science &amp; health</dt>
-            <dd>USNCO National Exam qualifier</dd>
-            <dd>USA Biology Olympiad (USABO) top 100</dd>
-            <dd>UIL Science state champions and top 3 in Biology</dd>
-            <dd>Science Bowl Nationals</dd>
-            <dd>HOSA International Leadership Conference (ILC)</dd>
+          <div class="award-card">
+            <span class="award-field">USA Biology Olympiad</span>
+            <strong>Top 100</strong>
+            <p>USABO national recognition</p>
           </div>
-          <div>
-            <dt>Math &amp; coding</dt>
-            <dd>4 AIME qualifications</dd>
-            <dd>2 USACO Gold qualifications</dd>
+          <div class="award-card">
+            <span class="award-field">USA Computing Olympiad</span>
+            <strong>Gold ×2</strong>
+            <p>USACO Gold qualifications</p>
           </div>
-          <div>
-            <dt>Writing &amp; activities</dt>
-            <dd>Scholastic Art &amp; Writing Gold Medal, short story</dd>
-            <dd>DECA state and Science Olympiad state qualifications</dd>
+          <div class="award-card">
+            <span class="award-field">Competition mathematics</span>
+            <strong>AIME ×4</strong>
+            <p>American Invitational Mathematics Examination</p>
           </div>
-        </dl>
+          <div class="award-card">
+            <span class="award-field">National Science Bowl</span>
+            <strong>Nationals</strong>
+            <p>National-level competition experience</p>
+          </div>
+          <div class="award-card">
+            <span class="award-field">Scholastic Art &amp; Writing</span>
+            <strong>Gold Medal</strong>
+            <p>Short story</p>
+          </div>
+        </div>
+        <div class="achievement-more">
+          <h4>More team recognition</h4>
+          <ul>
+            <li>National Merit recognition</li>
+            <li>USNCO National Exam qualifier</li>
+            <li>HOSA International Leadership Conference</li>
+            <li>DECA State ×2</li>
+            <li>Science Olympiad State ×4</li>
+          </ul>
+        </div>
         <details class="ap-record">
-          <summary>AP 5s in every subject we tutor</summary>
+          <summary>AP exam credentials: 5s across offered subjects</summary>
           <p>Looking for someone who earned a 5 on your exam? Our tutors’ scores include 5s in these subjects.</p>
           <dl class="record">
             <div><dt>History</dt><dd>Human Geography, World History and U.S. History</dd></div>
@@ -200,7 +239,7 @@
             <div><dt>Languages</dt><dd>English Language, Chinese and Latin</dd></div>
           </dl>
         </details>
-        <button class="ap-invite" data-ap>Plan your AP prep <svg class="icon"><use href="#arrow"/></svg></button>
+        <button class="ap-invite" data-ap>Plan your AP prep <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></button>
       </div>
     </div>
   </section>
@@ -262,41 +301,85 @@
 </footer>
 <dialog id="consultation" aria-labelledby="consult-title">
   <button id="consult-close" class="consult-close" aria-label="Close consultation">✕</button>
-  <form id="consult-form">
-    <div class="label">Free initial consultation</div>
-    <h2 id="consult-title">Tell us what you want to work on.</h2>
-    <p class="form-intro">Discuss your goals and find a tutor who fits your needs.</p>
-    <label for="consult-grade">School level <span>(optional)</span></label>
-    <select id="consult-grade">
-      <option value="">Choose a school level</option>
-      <option>Elementary school (K–5)</option>
-      <option>Middle school (6–8)</option>
-      <option>High school (9–12)</option>
-      <option>Other / not sure</option>
-    </select>
-    <label for="consult-interest">What are you interested in?</label>
-    <select id="consult-interest">
-      <option value="">Not sure yet</option>
-      <option>Academics &amp; test prep</option>
-      <option>Competitions &amp; projects</option>
-      <option>Applications &amp; writing</option>
-      <option>Other</option>
-    </select>
-    <label for="consult-goal">What would you like to discuss? <span>(optional)</span></label>
-    <textarea id="consult-goal" rows="4" maxlength="1000" placeholder="Tell us about a subject, upcoming test, competition, project, application or any other goal."></textarea>
-    <p class="form-intro">This creates a message you can share with the team. It does not send your information or reserve a time.</p>
-    <button class="pill primary">Prepare consultation request <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></button>
-  </form>
-  <div id="consult-draft" hidden>
-    <h2 id="consult-draft-title">Your consultation request.</h2>
-    <label for="consult-message">Ready to share</label>
-    <textarea id="consult-message" rows="7" readonly></textarea>
-    <div class="actions">
-      <button class="pill primary" id="consult-copy">Copy request</button>
-      <button class="pill secondary" id="consult-edit">Edit</button>
-    </div>
-    <p class="form-intro" id="consult-status" role="status">No consultation has been booked or request sent.</p>
+  <div class="consult-heading">
+    <h2 id="consult-title">Request a free consultation.</h2>
+    <p class="form-intro">Tell us what you're working toward. We’ll discuss your goals and help you find the right tutor.</p>
   </div>
+  <div id="consult-connected" hidden>
+    <p class="form-intro">Complete the inquiry form through Google Forms. The tutoring team will receive your request privately. No session is booked until the team contacts you.</p>
+    <a id="consult-open-form" class="pill primary" target="_blank" rel="noopener noreferrer">Open secure inquiry form <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
+  </div>
+  <form id="consult-form">
+    <p class="consult-preview" id="consult-status" role="status" tabindex="-1">Preview only · Online inquiry collection is being set up. Please do not enter real personal information yet.</p>
+    <fieldset class="contact-fields">
+      <legend>Contact information</legend>
+      <p class="field-hint">A parent or guardian should complete this form for a student under 18.</p>
+      <div class="consult-field-grid">
+        <label>Parent/guardian or adult learner name <span aria-hidden="true">*</span>
+          <input id="consult-name" name="name" type="text" maxlength="100" autocomplete="name" required placeholder="Your name">
+        </label>
+        <label>Email <span aria-hidden="true">*</span>
+          <input id="consult-email" name="email" type="email" maxlength="254" autocomplete="email" required placeholder="you@example.com">
+        </label>
+        <label>Phone <span>(optional)</span>
+          <input id="consult-phone" name="phone" type="tel" maxlength="40" autocomplete="tel" placeholder="(555) 000-0000">
+        </label>
+        <label>Student's first name <span>(optional)</span>
+          <input id="consult-student" name="student" maxlength="80" placeholder="First name">
+        </label>
+        <label>School level <span aria-hidden="true">*</span>
+          <select id="consult-grade" name="grade" required>
+            <option value="">Choose a school level</option>
+            <option>Elementary school (K–5)</option>
+            <option>Middle school (6–8)</option>
+            <option>High school (9–12)</option>
+            <option>Other / not sure</option>
+          </select>
+        </label>
+        <label>Preferred tutor <span>(optional)</span>
+          <select id="consult-tutor" name="tutor">
+            <option value="">No preference</option>
+            <option>Ezra Weng</option>
+            <option>Tanmay Vasudeva</option>
+            <option>Matthew Chen</option>
+            <option>Caroline Liu</option>
+          </select>
+        </label>
+      </div>
+    </fieldset>
+    <fieldset class="consult-services">
+      <legend>Which services interest you?</legend>
+      <p class="field-hint">Select any that apply.</p>
+      <div class="service-list">
+        <div class="service-group">
+          <h3>Academics &amp; test prep</h3>
+          <label><input type="checkbox" name="services" value="SAT Math" data-area="Academics &amp; test prep"> SAT Math</label>
+          <label><input type="checkbox" name="services" value="SAT Reading &amp; Writing" data-area="Academics &amp; test prep"> SAT Reading &amp; Writing</label>
+          <label><input type="checkbox" name="services" value="ACT / PSAT" data-area="Academics &amp; test prep"> ACT / PSAT</label>
+          <label><input type="checkbox" name="services" value="AP exam preparation" data-area="Academics &amp; test prep"> AP exam preparation</label>
+          <label><input type="checkbox" name="services" value="School subjects &amp; enrichment" data-area="Academics &amp; test prep"> School subjects &amp; enrichment</label>
+        </div>
+        <div class="service-group">
+          <h3>Competitions &amp; projects</h3>
+          <label><input type="checkbox" name="services" value="Math competitions" data-area="Competitions &amp; projects"> AMC / AIME / math contests</label>
+          <label><input type="checkbox" name="services" value="Science competitions" data-area="Competitions &amp; projects"> Olympiads / Science Bowl</label>
+          <label><input type="checkbox" name="services" value="Programming" data-area="Competitions &amp; projects"> Coding / USACO</label>
+          <label><input type="checkbox" name="services" value="Independent projects" data-area="Competitions &amp; projects"> Science fair / independent projects</label>
+        </div>
+        <div class="service-group">
+          <h3>Applications &amp; writing</h3>
+          <label><input type="checkbox" name="services" value="Summer program applications" data-area="Applications &amp; writing"> Summer program applications</label>
+          <label><input type="checkbox" name="services" value="Writing mentorship" data-area="Applications &amp; writing"> Writing / essay feedback</label>
+          <label><input type="checkbox" name="services" value="Not sure yet"> Not sure yet / something else</label>
+        </div>
+      </div>
+    </fieldset>
+    <label for="consult-goal">What would you like to discuss? <span>(optional)</span></label>
+    <textarea id="consult-goal" name="goal" rows="4" maxlength="1000" placeholder="A difficult subject, upcoming test, project, application, or another goal."></textarea>
+    <p class="field-hint">Please don't include medical information, school records, or other sensitive details.</p>
+    <label class="consent-label"><input id="consult-consent" type="checkbox" name="consent" value="yes" required> I am an adult learner or a parent/guardian requesting tutoring, and agree to be contacted about this inquiry.</label>
+    <button type="submit" id="consult-submit" class="pill primary" disabled>Request a consultation <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></button>
+  </form>
 </dialog>
 <dialog id="quiz" aria-labelledby="quiz-title">
   <button class="close-quiz" aria-label="Close quiz">✕</button>
@@ -358,4 +441,3 @@
 </dialog>
 </body>
 </html>
-

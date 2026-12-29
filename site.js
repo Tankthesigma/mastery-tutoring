@@ -667,32 +667,45 @@ scrollEffects();
 if(window.Motion && !reduced.matches){
   const {animate, inView}=window.Motion;
   const ease=[.2,.8,.22,1];
-  inView('.study-art, .tutor-copy, .subject-head, .notebook, .stories, #faq h2, .closing h2',el=>{
+  inView('.team-intro, .tutor-grid, .team-achievements, .subject-head, .notebook, .stories, #faq h2, .closing h2',el=>{
     if(!reduced.matches)animate(el,{opacity:[0,1],y:[24,0]},{ease,duration:.58});
   });
 }
 
 
-// Consultation requests remain local until a real booking destination is configured.
+// Inquiry data belongs in a real private response store, not browser storage.
 const consultation=$('#consultation');
 const consultationForm=$('#consult-form');
-const consultationDraft=$('#consult-draft');
-const consultationInterest=$('#consult-interest');
-const consultationMessage=$('#consult-message');
-function showConsultationForm(){
-  consultationForm.hidden=false;
-  consultationDraft.hidden=true;
-  consultation.setAttribute('aria-labelledby','consult-title');
+const consultationConnected=$('#consult-connected');
+const consultationLink=$('#consult-open-form');
+const formConfig=window.MASTERY_CONSULTATION?.googleFormUrl || '';
+// Only verified Google Forms respondent links are supported here.
+let googleFormUrl='';
+try{
+  const url=new URL(formConfig);
+  if(url.protocol==='https:' && (
+    (url.hostname==='docs.google.com' && /^\/forms\/d\/e\/[^/]+\/viewform$/.test(url.pathname)) ||
+    (url.hostname==='forms.gle' && /^\/[^/]+$/.test(url.pathname))
+  )) googleFormUrl=url.href;
+}catch{ /* No configured collection destination. */ }
+function showConsultation(button){
+  closeMenus();
+  consultationForm.reset();
+  consultationForm.hidden=Boolean(googleFormUrl);
+  consultationConnected.hidden=!googleFormUrl;
+  if(googleFormUrl) consultationLink.href=googleFormUrl;
+  if(button.dataset.consult){
+    consultationForm.querySelectorAll('.service-group').forEach(group=>{
+      group.classList.toggle('service-highlight', group.querySelector('h3')?.textContent===button.dataset.consult);
+    });
+  }else consultationForm.querySelectorAll('.service-highlight').forEach(group=>group.classList.remove('service-highlight'));
+  if(!consultation.open) consultation.showModal();
+  consultation.scrollTop=0;
+  if(googleFormUrl) consultationLink.focus({preventScroll:true});
+  else $('#consult-status').focus({preventScroll:true});
 }
 document.querySelectorAll('[data-consult]').forEach(button=>{
-  button.onclick=()=>{
-    closeMenus();
-    showConsultationForm();
-    if(button.dataset.consult) consultationInterest.value=button.dataset.consult;
-    consultation.showModal();
-    consultation.scrollTop=0;
-    $('#consult-grade').focus({preventScroll:true});
-  };
+  button.onclick=()=>showConsultation(button);
 });
 $('#consult-close').onclick=()=>consultation.close();
 consultation.addEventListener('click',event=>{
@@ -700,32 +713,9 @@ consultation.addEventListener('click',event=>{
   const r=consultation.getBoundingClientRect();
   if(event.clientX<r.left||event.clientX>r.right||event.clientY<r.top||event.clientY>r.bottom)consultation.close();
 });
+consultation.addEventListener('close',()=>consultationForm.reset());
+// Preview fields are never transmitted, even if submitted via pressing Enter.
 consultationForm.onsubmit=event=>{
   event.preventDefault();
-  const school=$('#consult-grade').value;
-  const interest=consultationInterest.value;
-  const goal=$('#consult-goal').value.trim();
-  consultationMessage.value=[
-    'Hi! I’d like to arrange a free consultation with Mastery Tutoring.',
-    school&&'School level: '+school,
-    interest&&'Area of interest: '+interest,
-    goal&&'What I’d like to discuss: '+goal
-  ].filter(Boolean).join('\n\n');
-  consultationForm.hidden=true;
-  consultationDraft.hidden=false;
-  consultation.setAttribute('aria-labelledby','consult-draft-title');
-  $('#consult-status').textContent='No consultation has been booked or request sent.';
-  consultation.scrollTop=0;
-  $('#consult-copy').focus({preventScroll:true});
-};
-$('#consult-edit').onclick=()=>{showConsultationForm();$('#consult-goal').focus()};
-$('#consult-copy').onclick=async()=>{
-  try {
-    await navigator.clipboard.writeText(consultationMessage.value);
-    $('#consult-status').textContent='Request copied. You can share it with your tutor.';
-  } catch {
-    consultationMessage.focus();
-    consultationMessage.select();
-    $('#consult-status').textContent='Select and copy the request above.';
-  }
+  $('#consult-status').textContent='Preview only. No information has been saved or sent.';
 };
