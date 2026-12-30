@@ -5,8 +5,8 @@ const root = new URL('./', import.meta.url);
 const out = new URL('dist/', root);
 await mkdir(out, { recursive: true });
 for (const file of [
-  'style.css', 'looks.css', 'looks.js', 'site.js', 'quiz.js', 'reviews.js', 'assets/fonts/geist-latin-wght-normal.woff2',
-  'assets/fonts/geist-LICENSE.txt','assets/credits.txt','assets/vendor','assets/diagrams',
+  'style.css', 'looks.css', 'looks.js', 'consultation-config.js', 'site.js', 'quiz.js', 'reviews.js', 'assets/fonts/geist-latin-wght-normal.woff2',
+  'assets/fonts/geist-LICENSE.txt','assets/credits.txt','assets/vendor','assets/diagrams','assets/tutors',
   'assets/peers.jpg','assets/library.jpg','assets/writing.jpg','assets/partners.jpg',
   'assets/fonts/anton-latin-400-normal.woff2','assets/fonts/anton-LICENSE.txt',
   'assets/fonts/instrument-serif-latin-400-normal.woff2','assets/fonts/instrument-serif-latin-400-italic.woff2',

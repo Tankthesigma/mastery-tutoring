@@ -2,6 +2,34 @@
 
 The [homepage](index.html) opens with Orbit and the Paper palette, using the original Stride logo (C). The [angular logos](design/rise/index.html?angular) and [rounded set](design/rise/index.html) have their own previews. Trying a logo in the gallery leaves the release unchanged.
 
+## View or publish the website
+
+For a quick preview, download the repository as a ZIP (GitHub **Code → Download ZIP**), extract it, then open `index.html` in your browser. The local server instructions below are recommended for the most accurate preview.
+
+## Firebase Hosting (masterytutoring.academy)
+
+The new Firebase project [mastery-tutoring](https://console.firebase.google.com/project/mastery-tutoring/overview) is on the free Spark plan, with Hosting provisioned and the domain attached pending DNS verification. Do not enable paid billing without team approval.
+
+To publish the first production release, sign into Firebase with the tutoring team's Google account, then deploy from the repository's root (Node.js 20+ and Git required):
+
+```sh
+npx -y firebase-tools@latest login
+npx -y firebase-tools@latest deploy --only hosting --project mastery-tutoring
+```
+
+The predeploy hook builds `publish/` without the design studio or sample reviews. The first release will appear at [mastery-tutoring.web.app](https://mastery-tutoring.web.app/) after deployment succeeds.
+
+In Namecheap → Domain List → Manage → Advanced DNS, use the exact records returned by Firebase for the apex domain:
+
+| Type | Host | Value |
+| --- | --- | --- |
+| A | @ | 199.36.158.100 |
+| TXT | @ | hosting-site=mastery-tutoring |
+
+Replace the old parking A record resolving to `192.64.119.121` if present (or the root URL Redirect record generating it). Keep unrelated mail and verification records intact. Verify in [Firebase Hosting](https://console.firebase.google.com/project/mastery-tutoring/hosting/sites/mastery-tutoring) and wait for Firebase-managed HTTPS. Optionally attach the www subdomain separately and configure a redirect to the root domain.
+
+The consultation button remains in preview mode until the published Google Form respondent link is configured and independently verified. The older GitHub Pages workflow is a fallback for testing only, not the chosen production host. Keep Firebase deployment credentials out of source control.
+
 ## Compare the homepages
 
 Open [comparison mode](http://127.0.0.1:4763/?compare) and select Folio, Varsity or Orbit in the top bar and pick a swatch. Each choice updates the address. [Varsity in Ice](http://127.0.0.1:4763/?compare&look=varsity&color=ice) uses the midnight base. Replay returns to the top and plays the entrance. Reduced motion turns off the entrance and pointer animation.
@@ -29,8 +57,8 @@ The site build has no package dependencies and includes local fonts, licenses an
 ## Editing and review
 
 - [index.html](index.html) has the main copy, navigation, FAQ and planner. [site.js](site.js) holds the courses by grade, the card fan, motion and the planner. [style.css](style.css) handles the responsive layout and reduced motion.
-- The plan stays in memory and the copy button uses the clipboard. Booking and submission are intentionally unconnected.
-- Check score claims and the draft K–5 and 6–8 offerings with the tutors before launch. Confirm the four additional AP course listings for Latin, Physics 1, Physics C Mechanics and Physics C Electricity & Magnetism. The team credentials were supplied by the site owner. National Merit recognition and HOSA ILC carry no specific award level. The program names follow [HOSA](https://hosa.org/ilc/) and the [American Chemical Society](https://www.acs.org/education/olympiad/prepare-for-exams.html).
+- The session planner stays in memory. For consultation requests, see [one-time Google Forms setup](setup/README.md) and [consultation-config.js](consultation-config.js). Requests must go to a private response store; the preview does not save contact data until a verified respondent URL is supplied. Keep pricing off the site until the team agrees to advertise it.
+- Check score claims and the draft K–5 and 6–8 offerings with the tutors before launch. Confirm the four additional AP course listings for Latin, Physics 1, Physics C Mechanics and Physics C Electricity & Magnetism. The team credentials and tutor portraits were supplied by the site owner. Awards are listed collectively; individual award/tutor assignments have not been provided. National Merit recognition and HOSA ILC carry no specific award level. The program names follow [HOSA](https://hosa.org/ilc/) and the [American Chemical Society](https://www.acs.org/education/olympiad/prepare-for-exams.html).
 - [quiz.js](quiz.js) holds the six practice quizzes. The 20-second overview walks through the selected plan.
 - [reviews.js](reviews.js) shows fictional testimonials only in local comparison mode while the real list is empty. Replace `publishedStories` with approved quotes and names before enabling reviews on the public site.
 - [Design notes](design/README.md) include prompts, logo rationale and reference links. Each set has a build.mjs script that writes SVGs and the gallery catalog. PNG exports and voting sheets are snapshots.

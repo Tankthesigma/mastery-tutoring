@@ -667,7 +667,55 @@ scrollEffects();
 if(window.Motion && !reduced.matches){
   const {animate, inView}=window.Motion;
   const ease=[.2,.8,.22,1];
-  inView('.study-art, .tutor-copy, .subject-head, .notebook, .stories, #faq h2, .closing h2',el=>{
+  inView('.team-intro, .tutor-grid, .team-achievements, .subject-head, .notebook, .stories, #faq h2, .closing h2',el=>{
     if(!reduced.matches)animate(el,{opacity:[0,1],y:[24,0]},{ease,duration:.58});
   });
 }
+
+
+// Inquiry data belongs in a real private response store, not browser storage.
+const consultation=$('#consultation');
+const consultationForm=$('#consult-form');
+const consultationConnected=$('#consult-connected');
+const consultationLink=$('#consult-open-form');
+const formConfig=window.MASTERY_CONSULTATION?.googleFormUrl || '';
+// Only verified Google Forms respondent links are supported here.
+let googleFormUrl='';
+try{
+  const url=new URL(formConfig);
+  if(url.protocol==='https:' && (
+    (url.hostname==='docs.google.com' && /^\/forms\/d\/e\/[^/]+\/viewform$/.test(url.pathname)) ||
+    (url.hostname==='forms.gle' && /^\/[^/]+$/.test(url.pathname))
+  )) googleFormUrl=url.href;
+}catch{ /* No configured collection destination. */ }
+function showConsultation(button){
+  closeMenus();
+  consultationForm.reset();
+  consultationForm.hidden=Boolean(googleFormUrl);
+  consultationConnected.hidden=!googleFormUrl;
+  if(googleFormUrl) consultationLink.href=googleFormUrl;
+  if(button.dataset.consult){
+    consultationForm.querySelectorAll('.service-group').forEach(group=>{
+      group.classList.toggle('service-highlight', group.querySelector('h3')?.textContent===button.dataset.consult);
+    });
+  }else consultationForm.querySelectorAll('.service-highlight').forEach(group=>group.classList.remove('service-highlight'));
+  if(!consultation.open) consultation.showModal();
+  consultation.scrollTop=0;
+  if(googleFormUrl) consultationLink.focus({preventScroll:true});
+  else $('#consult-status').focus({preventScroll:true});
+}
+document.querySelectorAll('[data-consult]').forEach(button=>{
+  button.onclick=()=>showConsultation(button);
+});
+$('#consult-close').onclick=()=>consultation.close();
+consultation.addEventListener('click',event=>{
+  if(event.target!==consultation)return;
+  const r=consultation.getBoundingClientRect();
+  if(event.clientX<r.left||event.clientX>r.right||event.clientY<r.top||event.clientY>r.bottom)consultation.close();
+});
+consultation.addEventListener('close',()=>consultationForm.reset());
+// Preview fields are never transmitted, even if submitted via pressing Enter.
+consultationForm.onsubmit=event=>{
+  event.preventDefault();
+  $('#consult-status').textContent='Preview only. No information has been saved or sent.';
+};
