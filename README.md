@@ -6,7 +6,17 @@ The [homepage](index.html) opens with Orbit and the Paper palette, using the ori
 
 For a quick preview, download the repository as a ZIP (GitHub **Code → Download ZIP**), extract it, then open `index.html` in your browser. The local server instructions below are recommended for the most accurate preview.
 
-For the public build, a repository administrator or maintainer must open **Settings → Pages**, set **Build and deployment → Source** to **GitHub Actions**, and run the **Publish Mastery Tutoring** workflow from `main`. It builds and packages only the release website (not the design studio or fictional review fixtures). The public address will be `https://tankthesigma.github.io/mastery-tutoring/` once deployment succeeds.
+## Firebase Hosting (masterytutoring.academy)
+
+The site is ready for Firebase Hosting with its static, dependency-free production build. Use the Spark plan if it meets your usage needs; do not enable paid billing without team approval.
+
+1. Create or select the team's Firebase project and enable Hosting.
+2. With the official Firebase CLI authenticated to that project, run `node release.mjs` to verify the clean `publish/` directory, then `firebase deploy --only hosting --project YOUR_PROJECT_ID`. The predeploy hook rebuilds the release automatically.
+3. In Firebase Console → Hosting → Add custom domain, enter `masterytutoring.academy`. Copy the exact DNS records shown by Firebase into Namecheap Advanced DNS. Keep unrelated mail and verification records intact. Firebase will provision HTTPS after validation.
+4. Confirm the root domain opens the new release; optionally add `www.masterytutoring.academy` and configure a redirect to the root domain.
+5. The consultation button remains in preview mode until the published Google Form respondent link is configured and independently verified.
+
+The older GitHub Pages workflow is a fallback for testing only, not the chosen production host. Keep Firebase deployment credentials out of source control.
 
 ## Compare the homepages
 
