@@ -46,19 +46,21 @@ const subjects = [
   {id:'science', name:'Science', paper:'#79d9b1', courses:[
     ['Elementary science'], ['Middle school science'], ['Honors Biology','Honors Chemistry','Biology','Chemistry','AP Biology','AP Chemistry','AP Physics 1','AP Physics C Mechanics','AP Physics C Electricity & Magnetism']
   ]},
-  {id:'competitions',name:'Competitions',paper:'#ffda52',courses:[[],[],[],['USABO','USACO','Science Bowl','Science Olympiad','AMC 8','AMC 10']]},
+  {id:'competitions',name:'Competitions & projects',paper:'#ffda52',courses:[[],[],[],[
+    'Science Olympiad','Science Bowl','UIL','USABO','USACO','Math competitions','AMC 8','AMC 10','Science fair','Independent projects'
+  ]]},
   {id:'tests',name:'Test prep',paper:'#8ecaff',courses:[[],[],['SAT','ACT']]},
   {id:'language', name:'Languages', paper:'#ff8969', courses:[
-    ['Elementary reading','Elementary writing'],['Middle school English','Middle school writing'],['High school English','AP English Language','High school Chinese','AP Chinese','AP Latin']
+    ['Elementary reading','Elementary writing'],['Middle school English','Middle school writing'],['AP Chinese','High school Chinese','AP English Language','High school English']
   ]},
   {id:'history', name:'History & geography', paper:'#a1dbe0', courses:[
     ['Elementary history','Elementary social studies'],['Middle school history','Middle school social studies'],['High school history','AP U.S. History','AP World History','AP Human Geography']
   ]},
   {id:'cs', name:'Computer science', paper:'#f7a2c6', courses:[
-    [],['Intro to coding'],['Computer science','AP Computer Science A','AP Computer Science Principles']
+    [],['Intro to coding'],['Computer science','CS3','AP Computer Science A','AP Computer Science Principles']
   ]}
 ];
-const levels=['Elementary','Middle school','High school','Competition prep'];
+const levels=['Elementary','Middle school','High school','Competitions & projects'];
 function iconFor(subject){
   return 'assets/diagrams/'+subject.id+'.svg';
 }
@@ -68,32 +70,34 @@ let level=2, active=1, visible=[];
 function makeButton(label, action) {
   const button=document.createElement('button');
   button.type='button';
-  button.textContent=label;
+  button.textContent=tr(label);
   button.onclick=action;
   return button;
 }
 levels.forEach((name,i)=>{
   const a=document.createElement('a');
   a.href='#subjects';
-  a.textContent=name;
+  a.textContent=tr(name);
   a.insertAdjacentHTML('beforeend',arrow);
   a.onclick=()=>renderLevel(i);
   if(levelButtons[i])list.append(a);
   const group=document.createElement('optgroup');
-  group.label=name;
+  group.label=tr(name);
   for(const subject of subjects) {
-    for(const course of subject.courses[i]||[]) group.append(new Option(course));
+    for(const course of subject.courses[i]||[]) group.append(new Option(tr(course),course));
   }
   topic.append(group);
   if(levelButtons[i])levelButtons[i].onclick=()=>renderLevel(i);
 });
-grade.add(new Option('Kindergarten','K'));
-for(let i=1;i<=12;i++)grade.add(new Option('Grade '+i,i));
+grade.add(new Option(chinese?'幼儿园':'Kindergarten','K'));
+for(let i=1;i<=12;i++)grade.add(new Option(chinese?i+' 年级':'Grade '+i,i));
 function chooseSubject(subject) {
-  $('#course-intro').textContent='Pick a course to plan your session.';
+  $('#course-intro').textContent=tr(subject.id==='competitions'
+    ? 'Choose a competition or project to plan your session.'
+    : 'Pick a course to plan your session.');
   const target=subject.id==='competitions'?3:['tests','ap'].includes(subject.id)?2:level;
-  $('#school-name').textContent=levels[target];
-  $('#group-name').textContent=subjectTitle(subject);
+  $('#school-name').textContent=tr(target===3?'All grades':levels[target]);
+  $('#group-name').textContent=tr(subjectTitle(subject));
   $('#course-options').replaceChildren(...subject.courses[target].map(course=>{
     const button=makeButton(course,()=>{
       courses.close();
@@ -101,9 +105,9 @@ function chooseSubject(subject) {
       if(subject.id==='ap')focusField.value='exam';
     });
     const desc=document.createElement('span');
-    desc.textContent=course;
+    desc.textContent=tr(course);
     const sub=document.createElement('small');
-    sub.textContent=topics[course].slice(0,3).join(' · ');
+    sub.textContent=topics[course].slice(0,3).map(tr).join(' · ');
     sub.setAttribute("aria-hidden","true");
     desc.append(sub);
     button.replaceChildren(desc);
@@ -114,7 +118,7 @@ function chooseSubject(subject) {
   courses.scrollTop=0;
 }
 for(const subject of subjects.filter(s=>['tests','competitions'].includes(s.id))){
-  const button=makeButton(subject.id==='tests'?'SAT & ACT':'Competitions',()=>{
+  const button=makeButton(subject.id==='tests'?'SAT & ACT':subject.name,()=>{
     closeMenus();
     chooseSubject(subject);
   });
@@ -126,10 +130,11 @@ document.querySelectorAll('[data-collection]').forEach(btn=>{
 });
 function openAP(){
   closeMenus();
-  const apCourses=subjects.flatMap(s=>s.courses[2]).filter(course=>course.startsWith('AP '));
+  const apCourses=subjects.flatMap(s=>s.courses[2]).filter(course=>course.startsWith('AP '))
+    .sort((a,b)=>Number(b==='AP Chinese')-Number(a==='AP Chinese'));
   chooseSubject({id:'ap',name:'Aiming for a 5?',courses:[[],[],apCourses]});
-  $('#school-name').textContent='AP exam prep';
-  $('#course-intro').textContent='Learn from students who earned one. Choose a course to plan your review.';
+  $('#school-name').textContent=tr('AP exam prep');
+  $('#course-intro').textContent=tr('Learn from students who earned one. Choose a course to plan your review.');
 }
 const apLink=makeButton('AP exam prep',openAP);
 apLink.insertAdjacentHTML('beforeend',arrow);
@@ -169,7 +174,7 @@ function positionCards(index, offset=0){
     card.tabIndex=d===0?0:-1;
     $('#pages').children[i].setAttribute('aria-pressed',String(i===active));
   });
-  if(!offset) $('#current').textContent=subjectTitle(visible[active])+', '+(active+1)+' of '+count;
+  if(!offset) $('#current').textContent=tr(subjectTitle(visible[active]))+' · '+(active+1)+' / '+count;
 }
 function renderLevel(i, target='science'){
   level=i;
@@ -179,17 +184,17 @@ function renderLevel(i, target='science'){
   catalog.replaceChildren();
   $('#pages').replaceChildren();
   visible.forEach((subject,n)=>{
-    const name=subjectTitle(subject), options=subject.courses[subject.id==='competitions'?3:level];
+    const name=tr(subjectTitle(subject)), options=subject.courses[subject.id==='competitions'?3:level];
     const card=makeButton('',()=>chooseSubject(subject));
     card.className='subject';
     card.id=subject.id;
-    card.setAttribute('aria-label','View '+name+' courses');
+    card.setAttribute('aria-label',chinese?'查看'+name+'课程':'View '+name+' courses');
     card.style.setProperty('--stock',subject.paper);
-    const preview=subject.id==='competitions'?'USABO · USACO · AMC + more':options.slice(0,2).join(' · ')+(options.length>2?' +'+(options.length-2):'');
-    card.innerHTML='<span class="face"><img draggable="false" alt="" src="'+iconFor(subject)+'"><strong>'+name+'</strong><span class="preview">'+preview+'</span><span class="open-course">View courses '+arrow+'</span></span>';
+    const preview=subject.id==='competitions'?tr('Olympiads · Math contests · Science fairs'):options.slice(0,2).map(tr).join(' · ')+(options.length>2?' +'+(options.length-2):'');
+    card.innerHTML='<span class="face"><img draggable="false" alt="" src="'+iconFor(subject)+'"><strong>'+name+'</strong><span class="preview">'+preview+'</span><span class="open-course">'+(chinese?'查看课程':'View courses')+' '+arrow+'</span></span>';
     catalog.append(card);
     const dot=makeButton('',()=>positionCards(n));
-    dot.setAttribute('aria-label','Show '+name);
+    dot.setAttribute('aria-label',(chinese?'显示':'Show ')+name);
     $('#pages').append(dot);
   });
   positionCards(Math.max(0,visible.findIndex(s=>s.id===target)));
@@ -259,6 +264,8 @@ request.onsubmit = event => {
       'Teach the idea back in your own words. Try an example with one detail changed.'],
     homework: ['Bring the assignment and mark the last step you can explain on your own.',
       'Go back to the original assignment. Finish the next step without looking at the example.'],
+    project: ['Bring your idea, any work so far and the project guidelines.',
+      'Complete the next step on your own and write down what you learned or what changed.'],
     exam: ['Bring a missed practice question. Note whether timing, wording, or content got in the way.',
       'Try a similar question under a time limit. Write down the clue that helped you choose your answer.']
   };
@@ -266,44 +273,48 @@ request.onsubmit = event => {
   const middle = {
     concept: 'Ask your tutor to explain the idea a different way. Stop at the first step that needs clarification.',
     homework: 'Compare your approach with your tutor’s and identify the step that changes the result.',
+    project: subject==='Science fair'
+      ? 'Narrow your question, decide what to measure and sketch how you’ll present your results.'
+      : 'Define what you want to build or investigate. Choose a first milestone and a way to check your progress.',
     exam: 'Review the clue you missed and decide how to spot it under time pressure.'
   };
-  const selectedExample=examples.find(plan=>plan.course===subject && plan.focus===goal && focusField.value!=='homework');
+  const selectedExample=examples.find(plan=>plan.course===subject && tr(plan.focus)===goal && focusField.value!=='homework');
   const steps = selectedExample ? selectedExample.steps.map(([,description])=>description) : [before, middle[focusField.value], after];
   if(subject.startsWith('AP ') && focusField.value==='exam'){
-    const target=goal||topics[subject][0];
-    steps[0]='Bring a practice question on '+target+' and your first attempt. Mark the part you’re least sure about.';
+    const target=goal||tr(topics[subject][0]);
+    steps[0]=chinese?'带一道关于「'+target+'」的练习题和你的解题过程，标出最没把握的地方。':'Bring a practice question on '+target+' and your first attempt. Mark the part you’re least sure about.';
     steps[1]=selectedExample?selectedExample.steps[1][1]:'Walk through your reasoning together. Compare it with the answer explanation and identify what you missed.';
     steps[2]='Try another question under time pressure. Review the answer and note one thing to look for next time.';
   }
-  $('#plan-grade').textContent = grade.selectedOptions[0].textContent + ' · Session plan';
-  $('#plan-title').textContent = subject;
+  const displaySteps=steps.map(tr);
+  $('#plan-grade').textContent = grade.selectedOptions[0].textContent + ' · '+tr('Session plan');
+  $('#plan-title').textContent = tr(subject);
   $('#plan-goal').textContent = goal ? purpose + ' · ' + goal : purpose;
-  $('#plan-steps').replaceChildren(...steps.map(step => {
+  $('#plan-steps').replaceChildren(...displaySteps.map(step => {
     const li = document.createElement('li');
     li.textContent = step;
     return li;
   }));
-  message.value = ['Mastery Tutoring · ' + grade.selectedOptions[0].textContent + ' · ' + subject, $('#plan-goal').textContent,
-    ...steps.map((step, i) => (i + 1) + '. ' + step)].join('\n\n');
+  message.value = ['Mastery Tutoring · ' + grade.selectedOptions[0].textContent + ' · ' + tr(subject), $('#plan-goal').textContent,
+    ...displaySteps.map((step, i) => (i + 1) + '. ' + step)].join('\n\n');
   request.hidden = true;
   draft.hidden = false;
   message.hidden = true;
   finder.setAttribute('aria-labelledby', 'plan-title');
   finder.scrollTop = 0;
-  $('#notice').textContent = 'Keep a copy for your tutor. No session has been booked.';
+  $('#notice').textContent = tr('Keep a copy for your tutor. No session has been booked.');
   $('#copy').focus({preventScroll:true});
 };
 $('#edit').onclick = () => start();
 $('#copy').onclick = async () => {
   try {
     await navigator.clipboard.writeText(message.value);
-    $('#notice').textContent = 'Plan copied. No session has been booked.';
+    $('#notice').textContent = tr('Plan copied. No session has been booked.');
   } catch {
     message.hidden = false;
     message.focus();
     message.select();
-    $('#notice').textContent = 'Select and copy the plan below.';
+    $('#notice').textContent = tr('Select and copy the plan below.');
   }
 };
 
@@ -313,6 +324,10 @@ const topics = {
   'USACO':['Debugging','Graph algorithms','Dynamic programming','Simulation'],
   'Science Bowl':['Physics','Biology','Chemistry','Earth science'],
   'Science Olympiad':['Event preparation','Lab skills','Practice tests'],
+  'UIL':['Event selection','Practice questions','Timing'],
+  'Math competitions':['Problem solving','Number theory','Combinatorics'],
+  'Science fair':['Research question','Data analysis','Poster presentation'],
+  'Independent projects':['Choosing a topic','Project planning','Presentation feedback'],
   'AMC 8':['Number sense','Geometry','Counting','Probability'],
   'AMC 10':['Counting','Algebra','Number theory','Geometry'],
   'Elementary history':['Timelines','Local history','Historical figures'],
@@ -338,7 +353,6 @@ const topics = {
   'AP Physics 1':['Kinematics','Forces','Energy','Momentum'],
   'AP Physics C Mechanics':['Motion','Work and energy','Rotational dynamics'],
   'AP Physics C Electricity & Magnetism':['Electric fields','Circuits','Induction'],
-  'AP Latin':['Translation','Grammar','Literary analysis'],
   'AP Chemistry':['Equilibrium','Thermodynamics','Acids and bases'],
   'SAT':['Algebra & functions','Advanced math','Problem solving','Data analysis','Reading','Writing','Grammar','Vocabulary'],
   'ACT':['English','Math','Reading','Science'],
@@ -356,6 +370,7 @@ const topics = {
   'AP Human Geography':['Migration','Population','Urbanization'],
   'Intro to coding':['Loops','Variables','Conditionals'],
   'Computer science':['Algorithms','Data structures','Debugging'],
+  'CS3':['Data structures','Recursion','Graph algorithms'],
   'AP Computer Science A':['Java','Arrays','Classes'],
   'AP Computer Science Principles':['Data','Networks','Pseudocode']
 };
@@ -417,7 +432,7 @@ const examples=[
 ];
 const goalField=$('#goal'), focusField=$('#focus');
 function showIdeas(){
-  const options=topics[topic.value]||[];
+  const options=(topics[topic.value]||[]).map(tr);
   $('#ideas').replaceChildren(...options.map(text=>{
     const choice=makeButton(text,()=>{
       if(goalField.value && !options.includes(goalField.value)){
@@ -439,8 +454,10 @@ function changeCourse(course,detail=''){
   const gradeLevel=grade.value==='K'||+grade.value<6?0:+grade.value<9?1:2;
   if(grade.value && school!==3 && school!==gradeLevel) grade.value='';
   if(topic.value!==course || detail){
-    goalField.value=detail;
-    focusField.value=(course.startsWith('AP ')||['competitions','tests'].includes(group?.id))?'exam':'concept';
+    goalField.value=tr(detail);
+    const project=course==='Science fair'||course==='Independent projects';
+    const testPrep=course.startsWith('AP ')||['competitions','tests'].includes(group?.id);
+    focusField.value=project?'project':testPrep?'exam':'concept';
   }
   topic.value=course;
   showIdeas();
@@ -454,8 +471,12 @@ topic.addEventListener('change',()=>{
 const directory=$('#directory'),query=$('#query'),results=$('#results');
 const aliases={
   'USABO':'biology olympiad','USACO':'computing olympiad computer science coding cs programming',
+  'UIL':'university interscholastic league',
+  'Math competitions':'math contests amc aime', 'Science fair':'science fairs project',
+  'Independent projects':'independent research coding project',
   'Science Olympiad':'scioly','Science Bowl':'scibowl','AMC 8':'amc8 math','AMC 10':'amc10 math',
   'AP U.S. History':'apush us history american history', 'AP Human Geography':'ap hug aphug',
+  'CS3':'cs 3 cs iii computer science 3 computer science iii',
   'AP Computer Science A':'ap csa apcs', 'AP Computer Science Principles':'ap csp apcsp',
   'AP English Language':'ap lang ap english writing','AP World History':'apwh whap',
   'AP Physics C Electricity & Magnetism':'physics c em e m','AP Physics C Mechanics':'physics c mech',
@@ -463,12 +484,16 @@ const aliases={
   'Pre-algebra':'prealgebra', 'SAT':'digital sat dsat sat math', 'ACT':'act prep'
 };
 function normalize(value){
-  return value.toLowerCase().replaceAll('.','').replace(/[^a-z0-9]+/g,' ').trim();
+  return value.toLowerCase().replaceAll('.','')
+    .replace(/([a-z0-9])(?=\p{Script=Han})/gu,'$1 ')
+    .replace(/(\p{Script=Han})(?=[a-z0-9])/gu,'$1 ')
+    .replace(/[^a-z0-9\p{Script=Han}]+/gu,' ').trim();
 }
 const entries=subjects.flatMap(subject=>subject.courses.flatMap((group,school)=>group.map(course=>{
-  const keywords=[course,levels[school],subject.id==='language' ? 'languages '+(course.includes('Chinese')||course.includes('Latin')?course:'English') : subjectTitle(subject,school),aliases[course]||'',...topics[course]];
+  const keywords=[course,levels[school],subject.id==='language' ? 'languages '+(course.includes('Chinese')?course:'English') : subjectTitle(subject,school),aliases[course]||'',...topics[course]];
   if(subject.id==='cs')keywords.push('cs','coding');
   if(subject.id==='math')keywords.push('math');
+  if(chinese)keywords.push(tr(subjectTitle(subject,school)),...keywords.map(tr));
   return {course,school,subject,words:normalize(keywords.join(' ')).split(' ')};
 })));
 const directoryModes=[...$('#directory-view').children];
@@ -484,26 +509,30 @@ function searchCourses(){
   const tokens=term.split(' ');
   const rows=byTopic?entries.flatMap(item=>topics[item.course].map(detail=>({...item,detail}))):entries;
   const found=rows.filter(item=>{
-    const words=byTopic?normalize([item.course,item.detail,levels[item.school],aliases[item.course]||''].join(' ')).split(' '):item.words;
-    return tokens.every(t=>words.some(word=>word.startsWith(t)));
+    const words=byTopic?normalize([item.course,item.detail,tr(item.course),tr(item.detail),levels[item.school],tr(levels[item.school]),aliases[item.course]||''].join(' ')).split(' '):item.words;
+    return tokens.every(t=>words.some(word=>word.startsWith(t)||(/[\p{Script=Han}]/u.test(t)&&word.includes(t))));
   });
-  const rank=item=>normalize(item.detail||item.course)===term?0:normalize(item.detail||item.course).startsWith(term)?1:2;
-  found.sort((a,b)=>rank(a)-rank(b)||a.school-b.school);
-  $('#matches').textContent=found.length+(byTopic?' topic':' course')+(found.length===1?'':'s');
+  const rank=item=>{
+    const label=item.detail||item.course;
+    const names=[normalize(label),normalize(tr(label))];
+    return names.includes(term)?0:names.some(name=>name.startsWith(term))?1:2;
+  };
+  found.sort((a,b)=>rank(a)-rank(b)||a.school-b.school||(term==='ap' ? Number(b.course==='AP Chinese')-Number(a.course==='AP Chinese') : 0));
+  $('#matches').textContent=chinese?found.length+(byTopic?' 个知识点':' 门课'):found.length+(byTopic?' topic':' course')+(found.length===1?'':'s');
   $('#reset-search').hidden=!query.value;
   results.replaceChildren(...found.map(({course,school,subject,detail})=>{
-    const hit=term && topics[course].find(t=>normalize(t).startsWith(term));
+    const hit=term && topics[course].find(t=>normalize(t).startsWith(term)||normalize(tr(t)).startsWith(term));
     const row=makeButton('',()=>{
       directory.close();
       start(course,detail||hit||'');
     });
-    const subtitle=detail?course:levels[school]+(hit?' · '+hit:'');
-    row.innerHTML='<img alt="" src="'+iconFor(subject)+'"><span>'+(detail||course)+'<small>'+subtitle+'</small></span>'+arrow;
+    const subtitle=detail?tr(course):tr(levels[school])+(hit?' · '+tr(hit):'');
+    row.innerHTML='<img alt="" src="'+iconFor(subject)+'"><span>'+tr(detail||course)+'<small>'+subtitle+'</small></span>'+arrow;
     return row;
   }));
   if(!found.length){
     const nothing=document.createElement('p');
-    nothing.textContent='No match yet. Try a broader subject like math, reading, or science.';
+    nothing.textContent=chinese?'没找到，试试搜“数学”“阅读”或“科学”。':'No match yet. Try a broader subject like math, reading, or science.';
     results.append(nothing);
   }
   results.scrollTop=0;
@@ -541,12 +570,12 @@ function selectPlan(index){
   const illustration=plan.illustration
     ? 'assets/diagrams/'+plan.illustration+'.svg'
     : iconFor(entries.find(item=>item.course===plan.course).subject);
-  $('#example').innerHTML='<p class="chapter-name">'+plan.course+'</p>'+
+  $('#example').innerHTML='<p class="chapter-name">'+tr(plan.course)+'</p>'+
     '<div class="paper-art"><img alt="" src="'+illustration+'"></div>'+
-    '<h3>'+plan.question+'</h3>';
+    '<h3>'+tr(plan.question)+'</h3>';
   $('.path-steps').replaceChildren(...plan.steps.map(([heading,copy],i)=>{
     const step=document.createElement('li');
-    step.innerHTML='<span aria-hidden="true">'+(i+1)+'</span><div><h3>'+heading+'</h3><p>'+copy+'</p></div>';
+    step.innerHTML='<span aria-hidden="true">'+(i+1)+'</span><div><h3>'+tr(heading)+'</h3><p>'+tr(copy)+'</p></div>';
     step.style.setProperty('--delay',55*i+'ms');
     return step;
   }));
@@ -571,7 +600,7 @@ let overviewFrame=0;
 function stopOverview(){
   cancelAnimationFrame(overviewFrame);
   overviewFrame=0;
-  overview.textContent='▶ 20s overview';
+  overview.textContent=tr('▶ 20s overview');
   notebook.classList.remove('playing');
   document.querySelectorAll('.path-steps li').forEach(el=>el.classList.remove('now'));
 }
@@ -587,7 +616,7 @@ overview.onclick=()=>{
     const second=Math.floor(elapsed/1000);
     if(second!==lastSecond){
       lastSecond=second;
-      overview.textContent='■ Stop · '+(20-second)+'s';
+      overview.textContent=(chinese?'■ 停止 · ':'■ Stop · ')+(20-second)+(chinese?' 秒':'s');
       steps.forEach((el,i)=>el.classList.toggle('now',i===Math.floor(second*3/20)));
     }
     overviewFrame=requestAnimationFrame(present);
@@ -667,7 +696,7 @@ scrollEffects();
 if(window.Motion && !reduced.matches){
   const {animate, inView}=window.Motion;
   const ease=[.2,.8,.22,1];
-  inView('.team-intro, .tutor-grid, .team-achievements, .subject-head, .notebook, .stories, #faq h2, .closing h2',el=>{
+  inView('.team-intro h2, .tutor-grid, .honors-inner, .mentoring-copy, .study-art, .subject-head, .notebook, .stories, #faq h2, .closing h2',el=>{
     if(!reduced.matches)animate(el,{opacity:[0,1],y:[24,0]},{ease,duration:.58});
   });
 }
@@ -688,20 +717,50 @@ try{
     (url.hostname==='forms.gle' && /^\/[^/]+$/.test(url.pathname))
   )) googleFormUrl=url.href;
 }catch{ /* No configured collection destination. */ }
-function showConsultation(button){
+const profile=$('#profile');
+for(const card of document.querySelectorAll('.tutor-card')){
+  const trigger=card.querySelector('button');
+  trigger.onclick=()=>{
+    $('#profile-name').textContent=trigger.textContent;
+    $('#profile .profile-photo').replaceChildren(card.querySelector('.tutor-photo').cloneNode(true));
+    $('#profile p').textContent=card.querySelector('p').textContent;
+    $('#profile a').hidden=!card.hasAttribute('data-mohan');
+    profile.showModal();
+  };
+}
+$('#profile .consult-close').onclick=()=>profile.close();
+profile.onclick=e=>{
+  const r=profile.getBoundingClientRect();
+  if(e.target===profile && (e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom))profile.close();
+};
+$('#profile-contact').onclick=()=>{
+  const name=$('#profile-name').textContent;
+  profile.close();
+  showConsultation($('#profile-contact'),name);
+};
+function showConsultation(button,tutor=''){
   closeMenus();
   consultationForm.reset();
-  consultationForm.hidden=Boolean(googleFormUrl);
+  // Keep the draft form available only in the explicit local design preview.
+  const preview=!googleFormUrl && ['localhost','127.0.0.1','[::1]',''].includes(location.hostname) && new URLSearchParams(location.search).has('preview-form');
+  consultationForm.hidden=!preview;
+  const contact=$('#consult-contact');
+  contact.hidden=preview || Boolean(googleFormUrl);
+  const email=contact.querySelector('a');
+  $('#consult-tutor').value=tutor;
+  const subject=tr(button.dataset.consult||'Free consultation')+(tutor?' · '+tutor:'');
+  email.href='mailto:masterytutoringprep@gmail.com?subject='+encodeURIComponent(subject);
   consultationConnected.hidden=!googleFormUrl;
   if(googleFormUrl) consultationLink.href=googleFormUrl;
   if(button.dataset.consult){
     consultationForm.querySelectorAll('.service-group').forEach(group=>{
-      group.classList.toggle('service-highlight', group.querySelector('h3')?.textContent===button.dataset.consult);
+      group.classList.toggle('service-highlight', group.querySelector('h3')?.textContent===tr(button.dataset.consult));
     });
   }else consultationForm.querySelectorAll('.service-highlight').forEach(group=>group.classList.remove('service-highlight'));
   if(!consultation.open) consultation.showModal();
   consultation.scrollTop=0;
   if(googleFormUrl) consultationLink.focus({preventScroll:true});
+  else if(!preview) email.focus({preventScroll:true});
   else $('#consult-status').focus({preventScroll:true});
 }
 document.querySelectorAll('[data-consult]').forEach(button=>{

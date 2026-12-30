@@ -150,20 +150,20 @@ header .primary{font-weight:520}
 /* Orbit */
 [data-look=orbit] .lead{
   position:relative;display:block;text-align:center;margin:0;
-  padding:clamp(66px,6vw,116px) var(--pad) clamp(56px,5.5vw,108px)
+  padding:clamp(65px,min(6.5vw,11vh),120px) var(--pad) clamp(66px,min(6.1vw,10vh),112px)
 }
 [data-look=orbit] .hero-copy{max-width:fit-content;margin:auto}
 [data-look=orbit] h1{font-size:min(9.15vw,157px);line-height:.96;letter-spacing:-.052em;font-weight:620}
 [data-look=orbit] h1 .line{margin-inline:auto}
 [data-look=orbit] h1 .line span{display:inline-block;white-space:pre}
 [data-look=orbit] h1 em{font-style:normal;color:var(--sun)}
-[data-look=orbit] .pitch{margin:1.7em auto 1.5em;max-width:min(48ch,52vw);text-wrap:balance}
+[data-look=orbit] .pitch{margin:2.1em auto 1.5em;max-width:min(55ch,53vw);text-wrap:balance}
 [data-look=orbit] .hero-copy .actions{justify-content:center}
 [data-look=orbit] .orbits{display:block;position:absolute;inset:0;overflow:hidden;pointer-events:none}
 .orbits canvas{position:absolute;display:block;width:clamp(275px,36vw,720px);aspect-ratio:1;height:auto}
 .orbits .ring{left:-12%;top:1%}
 .orbits .wave{right:-12%;bottom:-3%}
-[data-look=orbit] .scores dd{font-weight:430;letter-spacing:-.06em;color:var(--ink)}
+[data-look=orbit] .scores dd{font-weight:530;letter-spacing:-.06em;color:var(--ink)}
 [data-look=orbit] .pill{border-radius:100px}
 
 @media(min-width:741px) and (max-width:1100px){
@@ -171,9 +171,9 @@ header .primary{font-weight:520}
   .orbits .wave{bottom:7%}
 }
 @media(max-width:740px){
-  [data-look=orbit] .lead{padding-block:clamp(105px,23vw,145px) clamp(96px,21vw,135px)}
+  [data-look=orbit] .lead{padding-block:clamp(107px,27vw,165px) clamp(111px,26vw,164px)}
   [data-look=orbit] h1{font-size:min(15.6vw,100px)}
-  [data-look=orbit] .pitch{max-width:45ch;margin-block:1.45em}
+  [data-look=orbit] .pitch{max-width:min(43ch,100%);margin-block:1.7em 1.45em}
   .orbits canvas{width:50vw;max-width:300px}
   .orbits .ring{top:-21vw;left:-12vw}
   .orbits .wave{right:-10vw;bottom:-22vw}
@@ -244,7 +244,7 @@ header .primary{font-weight:520}
   [data-look=orbit] .pitch{margin-inline:auto}
   .scores{padding-block:1.7vw}
   [data-look=folio] .portrait{width:85%;aspect-ratio:1.22}
-  [data-look=orbit] .lead{padding-block:3.85vw}
+  [data-look=orbit] .lead{padding-block:3.8vw}
   .orbits canvas{width:32vw}
 }
 
@@ -254,4 +254,151 @@ header .primary{font-weight:520}
 .compare button:focus-visible{outline-color:white}
 @media(min-width:741px){
   [data-look=varsity] .scores dt{color:var(--ink)}
+}
+
+/* Paper and ink */
+[data-look=orbit] h1 em{position:relative;display:block}
+[data-look=orbit] h1 em:after{
+  content:"";position:absolute;width:48%;height:.145em;right:2.3%;bottom:-.135em;
+  background:var(--accent);mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 360 20' preserveAspectRatio='none'%3E%3Cpath d='M1 16Q141 -7 351 5Q368 7 351 9Q248 6 197 10Q90 12 8 20Q1 20 1 16M130 16Q229 6 329 11Q221 11 134 18Z'/%3E%3C/svg%3E") center/100% 100%;
+  animation:underline .55s var(--ease) .42s backwards;pointer-events:none
+}
+[data-look=orbit][data-color=Paper] h1 em:after{background:#f8bd27}
+@keyframes underline{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0)}}
+[data-look=orbit] .wave{bottom:1%}
+.scores h2{font-size:clamp(16px,1.26vw,22px)}
+.scores a{display:inline-flex;flex-direction:column;align-items:flex-start;gap:9px}
+.scores a span{display:flex;align-items:center;gap:7px}
+.scores a svg{width:1.15em;height:1.15em;border:0;padding:0;rotate:45deg;transition:translate .25s}
+.scores a:hover svg{background:none;color:inherit;translate:3px 3px}
+.scores .faces{gap:0}
+.faces img{width:clamp(38px,3.25vw,58px);aspect-ratio:1;object-fit:cover;object-position:50% 20%;border-radius:50%;border:2px solid var(--edge);margin-left:-.57em;transition:transform .28s var(--ease)}
+.faces img:first-child{margin-left:0}
+.scores a:hover img{transform:translateY(-4px)}
+.faces img:nth-child(2){transition-delay:.035s}
+.faces img:nth-child(3){transition-delay:.07s}
+.faces img:nth-child(4){transition-delay:.105s}
+[data-look=orbit] header .primary{background:var(--ink);color:var(--edge)}
+[data-look=orbit] header .primary:hover{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+[data-color=Paper] .face{background:color-mix(in srgb,var(--stock) 60%,#fffdf7)}
+[data-color=Paper] .subject[tabindex="0"] .face{background:color-mix(in srgb,var(--stock) 82%,white)}
+[data-color=Paper] .closing{background:var(--accent);color:var(--edge);--muted:var(--edge)}
+[data-color=Paper] .closing .gold{background:var(--edge);color:var(--accent)}
+[data-color=Paper] footer{background:var(--edge)}
+@media(min-width:741px) and (max-width:980px){
+  .scores{gap:3%}
+  .scores dl div{padding-left:11%}
+  .scores dt{font-size:14px}
+  [data-look=orbit] .pitch{max-width:57vw}
+}
+
+@media(max-width:740px){
+  [data-look=orbit] .wave{bottom:-22vw}
+  [data-look=orbit] .ring{top:-22vw}
+  .scores{padding:20px 0 28px}
+  .scores h2{margin-bottom:18px}
+  .scores a{flex-direction:row;align-items:center;gap:12px}
+  .faces img{width:34px}
+  .scores dl{grid-template-columns:1.05fr 1.07fr 1fr .87fr}
+  .scores dd{font-size:clamp(20px,6.9vw,40px)}
+  .scores dt{font-size:clamp(11.5px,3.1vw,16px)}
+  .scores dl div{padding-left:12%}
+  header .pill{gap:6px}
+}
+@media(max-width:365px){
+  header .pill .icon{display:none}
+  .scores dl div{padding-left:7%}
+}
+
+/* Paint the default Paper shell even while the deferred theme script downloads. */
+html[data-palette=paper]:not([data-color]){
+  --edge:#f8f4e9;--accent:#193da5;--ink:#141a2a;--page-paper:#e7ecfa
+}
+:root{
+  --skeleton:color-mix(in srgb,var(--ink) 9%,var(--edge));
+  --sheen:color-mix(in srgb,var(--ink) 3%,var(--edge))
+}
+@keyframes loading-sweep{from{background-position:110% 0}to{background-position:-110% 0}}
+.booting :is(#headline .line,.pitch,header nav>a,header nav button,header .pill,.hero-copy .actions button,.scores dd,.scores dt),
+.booting .catalog:empty:before,
+.booting .notebook:has(#chapters:empty):before,
+.track-images img:not([data-image]){
+  background:linear-gradient(105deg,var(--skeleton) 38%,var(--sheen) 50%,var(--skeleton) 62%) 100% 0/230% 100%;
+  color:transparent;
+}
+@media(prefers-reduced-motion:no-preference){
+  .booting :is(#headline .line,.pitch,header nav>a,header nav button,header .pill,.hero-copy .actions button,.scores dd,.scores dt),
+  .booting .catalog:empty:before,
+  .booting .notebook:has(#chapters:empty):before,
+  .track-images img:not([data-image]){animation:loading-sweep 1.6s ease-in-out 4}
+}
+.booting :is(#headline em,header nav .icon,header .pill .icon,.hero-copy .actions .icon){visibility:hidden}
+.booting :is(header .pill,.hero-copy .actions button){border-color:transparent;box-shadow:none;border-radius:50px}
+.booting :is(header nav>a,header nav button,.scores dd,.scores dt){border-radius:6px}
+.booting #headline .line{border-radius:.15em;clip-path:inset(.09em 0 round .08em)}
+.booting #headline .line:last-child{--skeleton:color-mix(in srgb,var(--accent) 16%,var(--edge))}
+.booting .pitch{mask:repeating-linear-gradient(to bottom,transparent 0 .3em,black .3em 1.12em,transparent 1.12em 1.48em)}
+.booting .scores :is(dt,dd){width:fit-content}
+.booting .catalog:empty:before{content:"";display:block;margin:auto;width:var(--w);height:100%;border-radius:12px;box-shadow:calc(1.05*var(--w)) 0 var(--skeleton),calc(-1.05*var(--w)) 0 var(--skeleton)}
+.booting .notebook:has(#chapters:empty):before{content:"";display:block;min-height:365px;border-radius:20px}
+.booting .notebook:has(#chapters:empty) .spread{display:none}
+.track-images :is(.face,.paper-art,#results) img:not([data-image]){border-radius:12px;clip-path:inset(14% 10% 5% round 12px)}
+.tutor-photo:has(img[data-image=failed]){display:grid;place-items:center;background:var(--page-paper)}
+.tutor-photo:has(img[data-image=failed]):after{content:attr(data-initials);color:var(--print-ink);font-size:clamp(30px,4vw,60px);font-weight:600;letter-spacing:-.05em}
+img[data-image=failed]{visibility:hidden}
+.tutor-photo img[data-image=failed],.faces img[data-image=failed],.study-art:has(img[data-image=failed]){display:none}
+.mentoring:has(.study-art img[data-image=failed]){grid-template-columns:1fr;max-width:960px}
+
+#language-switch{display:inline-flex;align-items:center;gap:7px;min-height:44px;font:550 15px/1 Geist,"PingFang SC",sans-serif;letter-spacing:0}
+#language-switch:before{content:"";width:18px;height:18px;background:currentColor;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' stroke='black' stroke-width='1.7' fill='none'%3E%3Ccircle cx='12' cy='12' r='10'/%3E%3Cellipse cx='12' cy='12' rx='4' ry='10'/%3E%3Cpath d='M2 12H22'/%3E%3C/svg%3E") center/contain}
+#language-switch:hover{color:var(--accent)}
+@media(min-width:1081px){header{gap:clamp(20px,2vw,38px)}header nav{margin-inline:auto}}
+@media(max-width:1080px){#language-switch{margin-left:auto}header .pill{margin-left:0}}
+@media(max-width:510px){
+  header .pill .icon,#language-switch:before{display:none}
+  header{gap:8px}
+  header .pill{font-size:13px;padding:0 11px}
+  #language-switch{font-size:14px}
+}
+@media(min-width:375px){header nav .compact-plan{display:none}}
+@media(max-width:374px){header .pill{display:none}}
+.jots{display:none}
+[data-look=orbit]:not(.booting) .jots{display:block;position:absolute;width:8%;top:-6%;right:-8%;color:var(--accent);animation:pop-ink .48s var(--ease) .55s backwards}
+@keyframes pop-ink{from{opacity:0;transform:translate(-10px,10px) scale(.25) rotate(-14deg)}}
+@media(max-width:740px){
+  [data-look=orbit]:not(.booting) .jots{top:-14%;right:1%;rotate:-20deg}
+}
+[data-color=Paper] .challenge-copy em{color:#ffda57}
+[data-color=Paper] .challenge-choices button[aria-pressed=true]{background:var(--edge);border-color:var(--edge);color:var(--accent)}
+[data-color=Paper] .closing #practice .gold{color:white;background:#193da5}
+[data-color=Paper] .closing #practice .gold:hover{background:#102d7c}
+
+html:lang(zh) body{font-family:Geist,"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif;letter-spacing:0}
+:lang(zh) :is(h1,h2,h3,summary,.pill,.pitch,.tutor-intro,.preview,.learn,.grade,.quiz-row,.quiz-title){letter-spacing:0;line-height:1.28}
+html:lang(zh) :is(p,.record dd,.answer p,.quiz-row){line-height:1.65;letter-spacing:0}
+html:lang(zh) :is(.team-intro h2 em,.mentoring em,#faq em,.honors-title em,.challenge-copy em,#headline em){font-family:"Kaiti SC","STKaiti","Songti SC",serif;font-style:normal;font-weight:600;letter-spacing:-.03em}
+html:lang(zh) #headline{font-family:inherit;font-weight:660;font-size:min(7.65vw,130px);line-height:1.12;letter-spacing:-.045em}
+html:lang(zh) #headline .line{padding-left:.45em}
+html:lang(zh) #headline em{font-size:1.06em}
+html:lang(zh)[data-look=orbit] #headline em:after{right:15%;bottom:-.08em}
+html:lang(zh) .pitch-detail{display:block}
+html:lang(zh) .hero-copy .pitch{max-width:36em;letter-spacing:0}
+html:lang(zh)[data-look=orbit] .pitch{max-width:min(30em,52vw);margin-top:1.6em}
+html:lang(zh) :is(.tutor-intro,.mentoring p){font-weight:400}
+html:lang(zh) .scores dd{font-family:Geist,"PingFang SC",sans-serif;font-size:clamp(27px,3.4vw,56px);line-height:1.15}
+html:lang(zh) .scores dt{letter-spacing:0}
+html:lang(zh) .honors-title h2{letter-spacing:0}
+html:lang(zh) .honors-record dd{font-size:clamp(40px,4.5vw,72px);letter-spacing:-.03em}
+html:lang(zh) .honors-record :is(li,dt){letter-spacing:0}
+html:lang(zh) .challenge-copy h2{font-size:clamp(50px,5.4vw,85px);letter-spacing:-.025em}
+html:lang(zh) .quiz-panel[data-screen=question] .quiz-title{font-size:clamp(18px,1.6vw,23px);letter-spacing:0;line-height:1.48}
+html:lang(zh) #tutor-title,html:lang(zh) #mentoring-title{font-size:clamp(33px,4vw,68px)}
+html:lang(zh) .chapter-name{letter-spacing:0}
+@media(max-width:740px){
+  html:lang(zh) .pitch-detail{white-space:pre-line}
+  html:lang(zh) #headline{font-size:min(13.8vw,90px)}
+  html:lang(zh)[data-look=orbit] .pitch{max-width:26em}
+  html:lang(zh) .scores dd{font-size:clamp(20px,6.3vw,36px)}
+  html:lang(zh) #subject-title{font-size:clamp(34px,10vw,56px)}
+  html:lang(zh) .honors-record dd{font-size:32px}
 }

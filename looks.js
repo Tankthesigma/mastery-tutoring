@@ -95,8 +95,8 @@
       transitions.clear();
     }
     function setTitle(look) {
-      const words = look === 'varsity' ? ['Learn from','top scorers.'] : ['Make school','make sense.'];
-      headline.setAttribute('aria-label', words.join(' '));
+      const words = chinese ? ['卡在哪一步？','咱们一起看。'] : look === 'varsity' ? ['Learn from','top scorers.'] : ['Make school','make sense.'];
+      headline.setAttribute('aria-label', words.join(chinese?'':' '));
       headline.replaceChildren();
       words.forEach((word, i) => {
         const line = document.createElement('span');
@@ -251,6 +251,12 @@
         ctx.beginPath();
         ctx.arc(px,py,i?7:11,0,tau);
         ctx.fill();
+        if (i && root.dataset.color==='Paper'){
+          ctx.fillStyle='#ffce42';
+          ctx.beginPath();
+          ctx.arc(px,py,4.5,0,tau);
+          ctx.fill();
+        }
       });
       ctx.resetTransform();
     }

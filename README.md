@@ -2,6 +2,8 @@
 
 The [homepage](index.html) opens with Orbit and the Paper palette, using the original Stride logo (C). The [angular logos](design/rise/index.html?angular) and [rounded set](design/rise/index.html) have their own previews. Trying a logo in the gallery leaves the release unchanged.
 
+Use **中文** in the header or append `?lang=zh` to open the Simplified Chinese site. **English** switches back. [zh.js](zh.js) contains the translated text and quiz prompts. Keep course IDs and answer keys in the shared English data, and update translations when editing the source copy.
+
 ## View or publish the website
 
 For a quick preview, download the repository as a ZIP (GitHub **Code → Download ZIP**), extract it, then open `index.html` in your browser. The local server instructions below are recommended for the most accurate preview.
@@ -28,7 +30,7 @@ In Namecheap → Domain List → Manage → Advanced DNS, use the exact records 
 
 Replace the old parking A record resolving to `192.64.119.121` if present (or the root URL Redirect record generating it). Keep unrelated mail and verification records intact. Verify in [Firebase Hosting](https://console.firebase.google.com/project/mastery-tutoring/hosting/sites/mastery-tutoring) and wait for Firebase-managed HTTPS. Optionally attach the www subdomain separately and configure a redirect to the root domain.
 
-The consultation button remains in preview mode until the published Google Form respondent link is configured and independently verified. The older GitHub Pages workflow is a fallback for testing only, not the chosen production host. Keep Firebase deployment credentials out of source control.
+Free consultation shows the team email and Instagram until a verified Google Form respondent link is configured. Use `?preview-form` to inspect the disabled draft form locally. The older GitHub Pages workflow is a fallback for testing only, not the chosen production host. Keep Firebase deployment credentials out of source control.
 
 ## Compare the homepages
 
@@ -58,7 +60,7 @@ The site build has no package dependencies and includes local fonts, licenses an
 
 - [index.html](index.html) has the main copy, navigation, FAQ and planner. [site.js](site.js) holds the courses by grade, the card fan, motion and the planner. [style.css](style.css) handles the responsive layout and reduced motion.
 - The session planner stays in memory. For consultation requests, see [one-time Google Forms setup](setup/README.md) and [consultation-config.js](consultation-config.js). Requests must go to a private response store; the preview does not save contact data until a verified respondent URL is supplied. Keep pricing off the site until the team agrees to advertise it.
-- Check score claims and the draft K–5 and 6–8 offerings with the tutors before launch. Confirm the four additional AP course listings for Latin, Physics 1, Physics C Mechanics and Physics C Electricity & Magnetism. The team credentials and tutor portraits were supplied by the site owner. Awards are listed collectively; individual award/tutor assignments have not been provided. National Merit recognition and HOSA ILC carry no specific award level. The program names follow [HOSA](https://hosa.org/ilc/) and the [American Chemical Society](https://www.acs.org/education/olympiad/prepare-for-exams.html).
+- Check score claims and the draft K–5 and 6–8 offerings with the tutors before launch. Confirm the three additional AP course listings for Physics 1, Physics C Mechanics and Physics C Electricity & Magnetism. The team credentials and tutor portraits were supplied by the site owner. Awards are listed collectively. Team totals follow the flyers in `marketing/flyer`. HOSA ILC denotes conference participation. The program names follow [HOSA](https://hosa.org/ilc/) and the [American Chemical Society](https://www.acs.org/education/olympiad/prepare-for-exams.html).
 - [quiz.js](quiz.js) holds the six practice quizzes. The 20-second overview walks through the selected plan.
 - [reviews.js](reviews.js) shows fictional testimonials only in local comparison mode while the real list is empty. Replace `publishedStories` with approved quotes and names before enabling reviews on the public site.
 - [Design notes](design/README.md) include prompts, logo rationale and reference links. Each set has a build.mjs script that writes SVGs and the gallery catalog. PNG exports and voting sheets are snapshots.

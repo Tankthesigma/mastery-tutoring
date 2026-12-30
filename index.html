@@ -7,14 +7,43 @@
   <title>Mastery Tutoring | One-on-one tutoring for grades K–12</title>
   <meta name="description" content="One-on-one online tutoring for grades K–12. Academic support, SAT and ACT prep, AP exams, competition coaching, project and application mentorship.">
   <link rel="icon" href="assets/mastery/stride-mark-gold.svg">
+  <script>
+    // Start before the parser reaches any images, including cached ones.
+    (() => {
+      if (location.protocol !== 'file:') {
+        const font = document.createElement('link');
+        document.head.append(Object.assign(font, {
+          rel:'preload', as:'font', type:'font/woff2', crossOrigin:'anonymous',
+          href:'assets/fonts/geist-latin-wght-normal.woff2'
+        }));
+      }
+      const root = document.documentElement;
+      if(new URLSearchParams(location.search).get('lang')==='zh') root.lang='zh-Hans';
+      root.classList.add('booting','track-images');
+      const reveal = () => root.classList.remove('booting');
+      const fallback = setTimeout(reveal, 1800);
+      window.addEventListener('DOMContentLoaded', () => {
+        clearTimeout(fallback);
+        reveal();
+      }, {once:true});
+      function markImage({target}) {
+        if (target instanceof HTMLImageElement) {
+          target.dataset.image = target.naturalWidth ? 'ready' : 'failed';
+        }
+      }
+      document.addEventListener('load', markImage, true);
+      document.addEventListener('error', markImage, true);
+    })();
+  </script>
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="looks.css">
-  <script src="looks.js"></script>
+  <script src="zh.js" defer></script>
+  <script src="looks.js" defer></script>
   <!-- Design preview -->
-  <script src="assets/mastery.js"></script>
-  <script src="themes.js"></script>
-  <script src="design/rise/options.js"></script>
-  <script src="design/edge/options.js"></script>
+  <script src="assets/mastery.js" defer></script>
+  <script src="themes.js" defer></script>
+  <script src="design/rise/options.js" defer></script>
+  <script src="design/edge/options.js" defer></script>
   <script src="design/preview.js" defer></script>
   <!-- End design preview -->
   <script src="reviews.js" defer></script>
@@ -56,15 +85,18 @@
         </div>
         <a href="#tutors">Our tutors</a>
         <a href="#how">How it works</a>
+        <a href="#mentoring">Mentoring</a>
         <a href="#reviews" hidden>Reviews</a>
         <a href="#faq">FAQ</a>
         <button data-quiz>Quick quiz</button>
+        <button class="compact-plan" data-start>Plan a session</button>
       </nav>
-      <button class="pill primary" data-consult>Free consultation</button>
+      <a id="language-switch" lang="zh-Hans" hreflang="zh-Hans" href="?lang=zh">中文</a>
+      <button class="pill primary" data-start>Plan a session <svg class="icon northeast" aria-hidden="true"><use href="#arrow"/></svg></button>
       <button id="menu" aria-label="Toggle navigation" aria-expanded="false" aria-controls="nav"><span></span><span></span></button>
     </header>
     <div class="stadium" aria-hidden="true">
-      <img src="assets/writing.jpg" alt="">
+      <img src="assets/writing.jpg" loading="lazy" alt="">
     </div>
     <div class="lead">
       <div class="orbits" aria-hidden="true">
@@ -72,19 +104,19 @@
         <canvas class="wave"></canvas>
       </div>
       <div class="hero-copy">
-        <h1 id="headline">Make school make sense.</h1>
-        <p class="pitch">One-on-one online tutoring for grades <span style="white-space:nowrap">K–12.</span> From tonight’s homework to exams, competitions and your next big project.</p>
+        <svg class="jots" aria-hidden="true" viewBox="0 0 80 75" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="5"><path d="M9 37Q14 18 22 9M26 49Q46 31 58 26M35 65Q55 61 72 62"/></svg>
+        <h1 id="headline"><span class="line">Make school</span> <span class="line"><em>make sense.</em></span></h1>
+        <p class="pitch">One-on-one online tutoring for grades <span style="white-space:nowrap">K–12.</span> <span class="pitch-detail">Bring tonight’s homework or prep for an AP exam with a student who earned a 5.</span></p>
         <div class="actions">
           <button class="pill gold" data-search>Find a subject <svg class="icon" aria-hidden="true"><use href="#search-icon"/></svg></button>
-          <button class="learn" data-ap>Explore AP courses <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></button>
+          <button class="learn" data-consult>Free consultation <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></button>
         </div>
-        <p class="hero-rate">Free initial consultation</p>
       </div>
       <div class="portrait">
         <button class="prints" aria-label="Show next study photo">
-          <span data-print="0"><img src="assets/peers.jpg" alt="Two students comparing notes over a laptop"></span>
-          <span data-print="1"><img src="assets/partners.jpg" alt="Two students writing together at a table"></span>
-          <span data-print="2"><img src="assets/writing.jpg" alt="A student working through a question in a book"></span>
+          <span data-print="0"><img src="assets/peers.jpg" loading="lazy" alt="Two students comparing notes over a laptop"></span>
+          <span data-print="1"><img src="assets/partners.jpg" loading="lazy" alt="Two students writing together at a table"></span>
+          <span data-print="2"><img src="assets/writing.jpg" loading="lazy" alt="A student working through a question in a book"></span>
           <svg class="turn" viewBox="0 0 24 24" aria-hidden="true"><use href="#arrow"/></svg>
         </button>
         <svg class="seal" aria-hidden="true" viewBox="0 0 160 160">
@@ -99,12 +131,16 @@
       </div>
     </div>
     <div class="scores">
-      <h2><a href="#tutors">Our tutors <svg class="icon"><use href="#arrow"/></svg></a></h2>
+      <h2><a href="#tutors">
+        <span class="faces" aria-hidden="true">
+          <img src="assets/tutors/ezra.webp" alt=""><img src="assets/tutors/caroline.webp" alt=""><img src="assets/tutors/tanmay.webp" alt=""><img src="assets/tutors/matthew.webp" alt="">
+        </span>
+        <span>Meet our tutors <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></span></a></h2>
       <dl>
-        <div><dt>Class rank</dt><dd>Top 1%</dd></div>
-        <div><dt>SAT scores</dt><dd>1550+</dd></div>
+        <div><dt>Class rank<span class="sr"> for every tutor</span></dt><dd>Top 1%</dd></div>
+        <div><dt>SAT score</dt><dd>1550+</dd></div>
         <div><dt>Perfect ACT</dt><dd>36</dd></div>
-        <div><dt>AP score</dt><dd>5</dd></div>
+        <div><dt>AP score<span class="sr"> on every AP exam we tutor</span></dt><dd>5</dd></div>
       </dl>
     </div>
   </section>
@@ -128,118 +164,101 @@
     </div>
     <div class="shortcuts">
       <button class="all-courses" data-ap>AP courses <svg class="icon northeast"><use href="#arrow"/></svg></button>
-      <button class="all-courses" data-collection="competitions">Competitions <svg class="icon northeast"><use href="#arrow"/></svg></button>
+      <button class="all-courses" data-collection="competitions">Competitions &amp; projects <svg class="icon northeast"><use href="#arrow"/></svg></button>
       <button class="all-courses" data-collection="tests">SAT &amp; ACT <svg class="icon northeast"><use href="#arrow"/></svg></button>
       <button class="all-courses" data-search="topics"><svg class="icon" aria-hidden="true"><use href="#search-icon"/></svg> Browse topics</button>
-    </div>
-  </section>
-  <section class="section mentoring" id="mentoring" aria-labelledby="mentoring-title">
-    <h2 id="mentoring-title">Support beyond the classroom.</h2>
-    <div class="mentoring-grid">
-      <article>
-        <h3>Academics &amp; test prep</h3>
-        <p>Individualized study plans, targeted practice, official exam resources, timed practice and test-day strategies.</p>
-        <button class="learn" data-consult="Academics &amp; test prep">Discuss your goals <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></button>
-      </article>
-      <article>
-        <h3>Competitions &amp; projects</h3>
-        <p>Competition preparation, coding and independent research projects, science fair planning, and presentation feedback.</p>
-        <button class="learn" data-consult="Competitions &amp; projects">Discuss your goals <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></button>
-      </article>
-      <article>
-        <h3>Applications &amp; writing</h3>
-        <p>Summer program exploration, application planning, writing competition preparation, brainstorming and revision feedback.</p>
-        <button class="learn" data-consult="Applications &amp; writing">Discuss your goals <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></button>
-      </article>
-    </div>
-    <div class="consult-strip">
-      <div><h3>Start with a free consultation.</h3><p>Discuss your goals and find the right tutor for individualized, online, one-on-one instruction.</p></div>
-      <button class="pill primary" data-consult>Free consultation <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></button>
     </div>
   </section>
   <section id="tutors" aria-labelledby="tutor-title">
     <div class="section team-section">
       <div class="team-intro">
-        <h2 id="tutor-title">Meet your tutors.</h2>
-        <p class="tutor-intro">Four accomplished student tutors with firsthand experience in the subjects, exams and competitions they teach.</p>
+        <h2 id="tutor-title">Meet your <em>tutors.</em></h2>
+        <p class="tutor-intro">We’re students, too. We know how it feels to get stuck halfway through a proof or run out of time on an AP essay.</p>
+        <p class="tutor-intro">Every Mastery tutor ranks in the top 1% of their class. Our team includes 1550+ SAT scorers and students admitted to Penn M&amp;T, WashU and Georgia Tech.</p>
+        <div class="credentials">
+          <details class="ap-record">
+            <summary>A 5 on every AP exam we tutor</summary>
+            <p>Work through the questions you missed with someone who earned a 5 on your exam. <button class="inline" data-ap>Choose an AP course</button></p>
+            <dl class="record">
+              <div><dt>Languages</dt><dd>AP Chinese and AP English Language</dd></div>
+              <div><dt>History</dt><dd>Human Geography, World History and U.S. History</dd></div>
+              <div><dt>Math</dt><dd>Precalculus, Calculus AB and Calculus BC</dd></div>
+              <div><dt>Science</dt><dd>Biology, Chemistry, Physics 1, Physics C Mechanics and Physics C Electricity &amp; Magnetism</dd></div>
+              <div><dt>Computing</dt><dd>Computer Science A and Computer Science Principles</dd></div>
+            </dl>
+          </details>
+        </div>
+        <button class="learn" data-consult>Find a tutor <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></button>
       </div>
       <div class="tutor-grid" aria-label="Mastery tutors">
-        <article class="tutor-card">
-          <div class="tutor-photo"><img src="assets/tutors/ezra.webp" alt="Ezra Weng" width="400" height="400" loading="lazy"></div>
-          <h3>Ezra Weng</h3>
+        <article class="tutor-card" data-mohan>
+          <div class="tutor-photo" data-initials="EW"><img src="assets/tutors/ezra.webp" alt="Ezra Weng" width="400" height="400"></div>
+          <h3><button aria-haspopup="dialog" aria-controls="profile">Ezra Weng</button></h3>
+          <span class="specialty">Kidney research</span>
+          <p hidden>Ezra spent the summer at the University of Houston’s Mohan Lab. He studied where enzymes called kinases are active in kidney tissue affected by lupus nephritis.</p>
+        </article>
+        <article class="tutor-card" data-mohan>
+          <div class="tutor-photo" data-initials="TV"><img src="assets/tutors/tanmay.webp" alt="Tanmay Vasudeva" width="800" height="800"></div>
+          <h3><button aria-haspopup="dialog" aria-controls="profile">Tanmay Vasudeva</button></h3>
+          <span class="specialty">Protein data analysis</span>
+          <p hidden>At the University of Houston’s Mohan Lab, Tanmay analyzed protein measurements from patients with Crohn’s disease. He looked for patterns that might help predict complications.</p>
         </article>
         <article class="tutor-card">
-          <div class="tutor-photo"><img src="assets/tutors/tanmay.webp" alt="Tanmay Vasudeva" width="800" height="800" loading="lazy"></div>
-          <h3>Tanmay Vasudeva</h3>
+          <div class="tutor-photo tutor-photo-matthew" data-initials="MC"><img src="assets/tutors/matthew.webp" alt="Matthew Chen" width="1786" height="2048"></div>
+          <h3><button aria-haspopup="dialog" aria-controls="profile">Matthew Chen</button></h3>
+          <span class="specialty">Houston Methodist</span>
+          <p hidden>Matthew did research at Houston Methodist. If you’re working on a science fair project, bring your question and a rough sketch of how you’ll present your results.</p>
         </article>
         <article class="tutor-card">
-          <div class="tutor-photo tutor-photo-matthew"><img src="assets/tutors/matthew.webp" alt="Matthew Chen" width="1786" height="2048" loading="lazy"></div>
-          <h3>Matthew Chen</h3>
-        </article>
-        <article class="tutor-card">
-          <div class="tutor-photo tutor-photo-caroline"><img src="assets/tutors/caroline.webp" alt="Caroline Liu" width="1024" height="978" loading="lazy"></div>
-          <h3>Caroline Liu</h3>
+          <div class="tutor-photo tutor-photo-caroline" data-initials="CL"><img src="assets/tutors/caroline.webp" alt="Caroline Liu" width="1024" height="978"></div>
+          <h3><button aria-haspopup="dialog" aria-controls="profile">Caroline Liu</button></h3>
+          <span class="specialty">Startup experience</span>
+          <p hidden>Caroline works at a startup valued at $3 million. Have a project idea? Bring a one-minute pitch and work with her on explaining who it helps and why.</p>
         </article>
       </div>
-      <div class="team-achievements" aria-labelledby="achievement-title">
-        <div class="achievement-heading">
-          <h3 id="achievement-title">Our team’s achievements.</h3>
-          <p>Collective awards and qualifications across science, mathematics, coding and writing.</p>
-        </div>
-        <div class="award-grid">
-          <div class="award-card award-feature">
-            <span class="award-field">UIL Science</span>
-            <strong>State champions</strong>
-            <p>Top 3 in Biology</p>
-          </div>
-          <div class="award-card">
-            <span class="award-field">USA Biology Olympiad</span>
-            <strong>Top 100</strong>
-            <p>USABO national recognition</p>
-          </div>
-          <div class="award-card">
-            <span class="award-field">USA Computing Olympiad</span>
-            <strong>Gold ×2</strong>
-            <p>USACO Gold qualifications</p>
-          </div>
-          <div class="award-card">
-            <span class="award-field">Competition mathematics</span>
-            <strong>AIME ×4</strong>
-            <p>American Invitational Mathematics Examination</p>
-          </div>
-          <div class="award-card">
-            <span class="award-field">National Science Bowl</span>
-            <strong>Nationals</strong>
-            <p>National-level competition experience</p>
-          </div>
-          <div class="award-card">
-            <span class="award-field">Scholastic Art &amp; Writing</span>
-            <strong>Gold Medal</strong>
-            <p>Short story</p>
-          </div>
-        </div>
-        <div class="achievement-more">
-          <h4>More team recognition</h4>
-          <ul>
-            <li>National Merit recognition</li>
-            <li>USNCO National Exam qualifier</li>
-            <li>HOSA International Leadership Conference</li>
-            <li>DECA State ×2</li>
-            <li>Science Olympiad State ×4</li>
-          </ul>
-        </div>
-        <details class="ap-record">
-          <summary>AP exam credentials: 5s across offered subjects</summary>
-          <p>Looking for someone who earned a 5 on your exam? Our tutors’ scores include 5s in these subjects.</p>
-          <dl class="record">
-            <div><dt>History</dt><dd>Human Geography, World History and U.S. History</dd></div>
-            <div><dt>Math</dt><dd>Precalculus, Calculus AB and Calculus BC</dd></div>
-            <div><dt>Science</dt><dd>Biology, Chemistry, Physics 1, Physics C Mechanics and Physics C Electricity &amp; Magnetism</dd></div>
-            <div><dt>Computing</dt><dd>Computer Science A and Computer Science Principles</dd></div>
-            <div><dt>Languages</dt><dd>English Language, Chinese and Latin</dd></div>
-          </dl>
-        </details>
-        <button class="ap-invite" data-ap>Plan your AP prep <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></button>
+    </div>
+  </section>
+  <section class="honors" id="honors" aria-labelledby="honors-title">
+    <div class="section honors-inner">
+      <div class="honors-title">
+        <h2 id="honors-title">Team <em>honors.</em></h2>
+        <svg viewBox="0 0 286 210" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <g transform="rotate(-9 140 105)">
+            <path d="M90 51H53Q55 117 111 108M90 64H67Q73 98 102 96M193 51H230Q228 117 172 108M193 64H216Q210 98 181 96" fill="#ffcc35" fill-rule="evenodd"/>
+            <path d="M132 116Q139 148 115 154H168Q146 148 151 116Z" fill="#ffcc35"/>
+            <path d="M86 38H197C196 151 87 151 86 38Z" fill="#ffcc35"/>
+            <path d="M100 55Q101 85 117 100" stroke="#fff9ea" stroke-width="6"/>
+            <rect x="80" y="32" width="123" height="11" rx="5" fill="#ffdf70"/>
+            <path d="M107 154H176L182 175H101Z" fill="#ffcc35"/>
+            <path d="M96 175H187V184H96Z" fill="#ffdf70"/>
+            <path d="M125 88l4-17c2-8 9-7 7 0l-3 14 13-16q8-8 5 2l-4 14q-1 9 6 3l8-10" stroke-width="6"/>
+            <path d="M153 75l15-8-3 16z" fill="currentColor" stroke="none"/>
+          </g>
+          <path d="M22 99l18 6m-10 18 13-5m4 12-9 10M205 26l7-18m4 23 16-13m-9 24 19-4"/>
+          <path d="M48 12q0 17 15 19-15 0-15 18 0-18-15-18 15-2 15-19ZM239 103q0 24 21 24-21 0-21 26 0-26-21-26 21 0 21-24Z" fill="#ffcc35"/>
+          <path d="M12 162q22 25 59 19M52 170l20 11-16 13m139-38 4 12m8-13 8 9" />
+        </svg>
+      </div>
+      <div class="honors-record">
+        <dl>
+          <div><dt>AIME qualifications</dt><dd>7×</dd></div>
+          <div><dt>USABO top 100</dt><dd>4×</dd></div>
+          <div><dt>USACO Gold</dt><dd>3×</dd></div>
+        </dl>
+        <ul>
+          <li>UIL Science state champions</li>
+          <li>UIL Biology top 3</li>
+          <li>USNCO National Exam qualifier</li>
+          <li>USAPhO and IMDO qualifiers</li>
+          <li>Science Bowl Nationals</li>
+          <li>Science Olympiad State ×4</li>
+          <li>HOSA International Leadership Conference</li>
+          <li>DECA State ×2</li>
+          <li>National Merit Semifinalist</li>
+          <li>Perfect ACT and PSAT scores</li>
+          <li>Scholastic Gold Medal in short fiction</li>
+          <li>Published research</li>
+        </ul>
       </div>
     </div>
   </section>
@@ -262,6 +281,29 @@
       </div>
     </div>
   </section>
+  <section class="section mentoring" id="mentoring" aria-labelledby="mentoring-title">
+    <div class="study-art">
+      <img src="assets/library.jpg" loading="lazy" decoding="async" width="1250" height="833" alt="Students studying together at a long library table">
+    </div>
+    <div class="mentoring-copy">
+      <h2 id="mentoring-title">What are you<br><em>working on?</em></h2>
+      <details name="support" open>
+        <summary>Schoolwork &amp; test prep</summary>
+        <p>Bring a tricky homework problem or a practice test. We’ll work through one question together, then you’ll try the next one on your own.</p>
+        <button class="learn" data-search>Find your subject <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></button>
+      </details>
+      <details name="support">
+        <summary>Competitions &amp; projects</summary>
+        <p>Practice for Science Olympiad, Science Bowl, UIL, USABO, USACO or a math contest. Working on a science fair or independent project? Bring your idea or a draft for feedback.</p>
+        <button class="learn" data-collection="competitions">Explore competitions and projects <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></button>
+      </details>
+      <details name="support">
+        <summary>Applications &amp; writing</summary>
+        <p>Find summer programs and research opportunities, map out deadlines, or get a second reader for a scholarship essay or writing contest entry.</p>
+        <button class="learn" data-consult="Applications &amp; writing">Talk through an application <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></button>
+      </details>
+    </div>
+  </section>
   <section hidden id="reviews" aria-labelledby="review-title">
     <div class="eyebrow">Student stories</div>
     <h2 id="review-title">When it clicked.</h2>
@@ -273,37 +315,61 @@
     </div>
   </section>
   <section class="section split" id="faq">
-    <div><div class="label">FAQ</div><h2>For students<br> and families.</h2></div>
+    <div class="faq-intro"><h2>Questions<br> <em>families ask.</em></h2>
+      <button class="learn" data-consult>Ask a question <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></button>
+    </div>
     <div class="answers">
-      <details><summary>Can you help with competitions, applications or independent projects?</summary><p>Yes. We can help you explore opportunities, plan your work, build skills and review your own drafts or projects. Your submissions remain your independent work, and any required research supervision stays with an appropriate adult mentor.</p></details>
-      <details><summary>Who will teach me?</summary><p>You’ll meet online with a student tutor who knows your subject. You can ask for a slower explanation, a different example, or help planning what to study before a test.</p></details>
+      <details><summary>Who will teach me?</summary><p>You’ll meet one-on-one with a <a href="#tutors">student tutor</a> who knows your subject. Tell us what you want to work on and whether you’d prefer English, Mandarin or Hindi.</p></details>
+      <details><summary>Which grades and subjects do you cover?</summary><p>We tutor students from kindergarten through grade 12 in math, science, English, Chinese, history, geography and computer science, including CS3. <button class="inline" data-search>Search the full course list</button>.</p></details>
+      <details><summary>Can I bring homework or a practice test?</summary><p>Yes. Bring the assignment or a question you missed on a practice SAT or ACT. Show us what you tried and we’ll work through the tricky part together. <button class="inline" data-collection="tests">Explore SAT and ACT prep</button>.</p></details>
+      <details><summary>Do you teach honors and AP classes?</summary><p>Yes. We tutor Honors Biology, Honors Chemistry and AP courses from Chinese to Calculus BC. For every AP exam we tutor, someone on our team earned a 5. <button class="inline" data-ap>Explore AP courses</button>.</p></details>
+      <details><summary>How much help can I get on a project or essay?</summary><p>We can brainstorm, help you plan your work and review drafts. You write your own submission. If your research requires adult supervision, you’ll still need an adult mentor. <button class="inline" data-collection="competitions">Browse competitions and projects</button>.</p></details>
       <details><summary>How can I help as a parent?</summary><p>Ask your student to pick one thing they’d like to do without help. You can <button class="inline" data-start>make a session plan</button> together. After practice, ask them to explain their first step on a similar problem.</p></details>
-      <details><summary>Can I get help with homework?</summary><p>Yes. Bring the assignment and anything you’ve tried. Your tutor will help you work through a sticking point, then let you take the lead on the next question.</p></details>
-      <details><summary>Who is tutoring for?</summary><p>We tutor elementary, middle, and high school students, from kindergarten through grade 12. You can bring a topic from class, work ahead, or focus on a specific test.</p></details>
-      <details><summary>What topics can we work on?</summary><p>Explore reading, writing, math, precalculus, calculus, computer science, chemistry, biology, Chinese, English, U.S. and world history, and human geography. <button class="inline" data-search>Search the full course list</button>.</p></details>
-      <details><summary>Do you cover honors and AP classes?</summary><p>Yes. We tutor Honors Biology and Honors Chemistry, along with AP Precalculus, Calculus AB and BC, Computer Science, Biology, Chemistry, Physics 1, both Physics C exams, English Language, Chinese, Latin, U.S. History, World History, and Human Geography. <button class="inline" data-ap>Explore AP courses</button>.</p></details>
-      <details><summary>Which competitions do you cover?</summary><p>We help students prepare for USABO, USACO, Science Bowl, Science Olympiad, AMC 8, and AMC 10. <button class="inline" data-collection="competitions">Choose a competition</button> to plan what to practice.</p></details>
-      <details><summary>Can I get help with the SAT or ACT?</summary><p>Yes. Pick the test you’re taking, then choose a section or question type. Bring a missed practice question so you and your tutor can look at what went wrong.</p></details>
-      <details><summary>Does making a plan book a session?</summary><p>No. The planner creates a short agenda you can copy and share. It doesn’t send your information or reserve a time.</p></details>
-      <details><summary>What do I need for an online session?</summary><p>A device with a microphone, a stable internet connection, and something to write on. Keep your notes, assignment, or practice test handy so you can share the exact question.</p></details>
+      <details><summary>How do I schedule a session?</summary><p>Start with a <button class="inline" data-consult>free consultation</button> to discuss a tutor and a time. The session planner makes an agenda you can share. It doesn’t reserve a time or send us your information.</p></details>
+      <details><summary>What do I need for an online session?</summary><p>A device with a microphone, a stable internet connection and something to write on. Keep your notes or assignment handy so you can share the exact question.</p></details>
     </div>
   </section>
-  <section class="closing" aria-labelledby="closing-title">
-    <h2 id="closing-title">What should I practice?</h2>
-    <p>Take a minute to answer three questions. We’ll show you what to review.</p>
-    <button class="pill gold" data-quiz>Take the quick quiz <svg class="icon"><use href="#arrow"/></svg></button>
+  <section class="closing" aria-labelledby="closing-title" id="challenge">
+    <div class="section challenge-layout">
+      <div class="challenge-copy">
+        <h2 id="closing-title">Your <em>turn.</em></h2>
+        <p>Pick a subject and try three questions. We’ll show you the reasoning behind each answer.</p>
+        <div class="challenge-choices" role="group" aria-label="Quick quiz subject"></div>
+      </div>
+      <div id="practice" class="quiz-panel">
+        <div class="quiz-kicker label"></div>
+        <h3 class="quiz-title" tabindex="-1"></h3>
+        <div class="quiz-body"></div>
+      </div>
+    </div>
   </section>
 </main>
 <footer>
   <a class="brand" href="#home"><svg class="wordmark" viewBox="0 0 627 100" role="img" aria-label="Mastery Tutoring home"><use href="#stride"/></svg></a>
-  <span class="motto">Make school make sense.</span>
+  <div class="contact-links">
+    <a href="mailto:masterytutoringprep@gmail.com">masterytutoringprep@gmail.com</a>
+    <a href="https://www.instagram.com/masterytutoringprep/">Instagram ↗</a>
+  </div>
   <a href="#home">Back to top <svg class="icon"><use href="#arrow"/></svg></a>
 </footer>
+<dialog id="profile" aria-labelledby="profile-name">
+  <button class="consult-close" aria-label="Close profile">✕</button>
+  <div class="profile-photo"></div>
+  <h2 id="profile-name"></h2>
+  <p></p>
+  <a class="inline" href="https://mohanlab.bme.uh.edu/opportunities/high-school/cohorts/" target="_blank" rel="noopener">Mohan Lab research projects</a>
+  <button class="pill primary" id="profile-contact">Ask about tutoring <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></button>
+</dialog>
 <dialog id="consultation" aria-labelledby="consult-title">
   <button id="consult-close" class="consult-close" aria-label="Close consultation">✕</button>
   <div class="consult-heading">
-    <h2 id="consult-title">Request a free consultation.</h2>
-    <p class="form-intro">Tell us what you're working toward. We’ll discuss your goals and help you find the right tutor.</p>
+    <h2 id="consult-title">Free consultation</h2>
+    <p class="form-intro">Let’s talk about what you need and which tutor could help.</p>
+  </div>
+  <div id="consult-contact" hidden>
+    <p>Tell us your grade, what you’re working on and when you’re free. A parent or guardian can reach us for students under 18.</p>
+    <a href="mailto:masterytutoringprep@gmail.com?subject=Free%20tutoring%20consultation">masterytutoringprep@gmail.com <svg class="icon northeast" aria-hidden="true"><use href="#arrow"/></svg></a>
+    <a href="https://www.instagram.com/masterytutoringprep/">Message us on Instagram <svg class="icon northeast" aria-hidden="true"><use href="#arrow"/></svg></a>
   </div>
   <div id="consult-connected" hidden>
     <p class="form-intro">Complete the inquiry form through Google Forms. The tutoring team will receive your request privately. No session is booked until the team contacts you.</p>
@@ -362,7 +428,8 @@
         <div class="service-group">
           <h3>Competitions &amp; projects</h3>
           <label><input type="checkbox" name="services" value="Math competitions" data-area="Competitions &amp; projects"> AMC / AIME / math contests</label>
-          <label><input type="checkbox" name="services" value="Science competitions" data-area="Competitions &amp; projects"> Olympiads / Science Bowl</label>
+          <label><input type="checkbox" name="services" value="Science competitions" data-area="Competitions &amp; projects"> Science Olympiad / Science Bowl / USABO</label>
+          <label><input type="checkbox" name="services" value="UIL" data-area="Competitions &amp; projects"> UIL</label>
           <label><input type="checkbox" name="services" value="Programming" data-area="Competitions &amp; projects"> Coding / USACO</label>
           <label><input type="checkbox" name="services" value="Independent projects" data-area="Competitions &amp; projects"> Science fair / independent projects</label>
         </div>
@@ -381,11 +448,11 @@
     <button type="submit" id="consult-submit" class="pill primary" disabled>Request a consultation <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></button>
   </form>
 </dialog>
-<dialog id="quiz" aria-labelledby="quiz-title">
+<dialog id="quiz" class="quiz-panel" aria-labelledby="quiz-title">
   <button class="close-quiz" aria-label="Close quiz">✕</button>
-  <div class="label" id="quiz-kicker"></div>
-  <h2 id="quiz-title" tabindex="-1"></h2>
-  <div id="quiz-body"></div>
+  <div class="quiz-kicker label" id="quiz-kicker"></div>
+  <h2 id="quiz-title" class="quiz-title" tabindex="-1"></h2>
+  <div id="quiz-body" class="quiz-body"></div>
 </dialog>
 <dialog id="directory" aria-labelledby="directory-title">
   <button class="close-search" aria-label="Close search">✕</button>
@@ -422,7 +489,8 @@
     <select id="focus" name="focus">
       <option value="concept">Understand a concept</option>
       <option value="homework">Work through homework</option>
-      <option value="exam">Prepare for a test</option>
+      <option value="exam">Prepare for a test or competition</option>
+      <option value="project">Plan or review a project</option>
     </select>
     <label for="goal">What do you want to work on? <span>(optional)</span></label>
     <textarea id="goal" maxlength="300" rows="2" placeholder="Write a question or pick a topic below"></textarea>
