@@ -8,15 +8,27 @@ For a quick preview, download the repository as a ZIP (GitHub **Code → Downloa
 
 ## Firebase Hosting (masterytutoring.academy)
 
-The site is ready for Firebase Hosting with its static, dependency-free production build. Use the Spark plan if it meets your usage needs; do not enable paid billing without team approval.
+The new Firebase project [mastery-tutoring](https://console.firebase.google.com/project/mastery-tutoring/overview) is on the free Spark plan, with Hosting provisioned and the domain attached pending DNS verification. Do not enable paid billing without team approval.
 
-1. Create or select the team's Firebase project and enable Hosting.
-2. With the official Firebase CLI authenticated to that project, run `node release.mjs` to verify the clean `publish/` directory, then `firebase deploy --only hosting --project YOUR_PROJECT_ID`. The predeploy hook rebuilds the release automatically.
-3. In Firebase Console → Hosting → Add custom domain, enter `masterytutoring.academy`. Copy the exact DNS records shown by Firebase into Namecheap Advanced DNS. Keep unrelated mail and verification records intact. Firebase will provision HTTPS after validation.
-4. Confirm the root domain opens the new release; optionally add `www.masterytutoring.academy` and configure a redirect to the root domain.
-5. The consultation button remains in preview mode until the published Google Form respondent link is configured and independently verified.
+To publish the first production release, sign into Firebase with the tutoring team's Google account, then deploy from the repository's root (Node.js 20+ and Git required):
 
-The older GitHub Pages workflow is a fallback for testing only, not the chosen production host. Keep Firebase deployment credentials out of source control.
+```sh
+npx -y firebase-tools@latest login
+npx -y firebase-tools@latest deploy --only hosting --project mastery-tutoring
+```
+
+The predeploy hook builds `publish/` without the design studio or sample reviews. The first release will appear at [mastery-tutoring.web.app](https://mastery-tutoring.web.app/) after deployment succeeds.
+
+In Namecheap → Domain List → Manage → Advanced DNS, use the exact records returned by Firebase for the apex domain:
+
+| Type | Host | Value |
+| --- | --- | --- |
+| A | @ | 199.36.158.100 |
+| TXT | @ | hosting-site=mastery-tutoring |
+
+Replace the old parking A record resolving to `192.64.119.121` if present (or the root URL Redirect record generating it). Keep unrelated mail and verification records intact. Verify in [Firebase Hosting](https://console.firebase.google.com/project/mastery-tutoring/hosting/sites/mastery-tutoring) and wait for Firebase-managed HTTPS. Optionally attach the www subdomain separately and configure a redirect to the root domain.
+
+The consultation button remains in preview mode until the published Google Form respondent link is configured and independently verified. The older GitHub Pages workflow is a fallback for testing only, not the chosen production host. Keep Firebase deployment credentials out of source control.
 
 ## Compare the homepages
 
