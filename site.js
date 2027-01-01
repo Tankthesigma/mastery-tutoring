@@ -760,7 +760,7 @@ function showConsultation(button,tutor=''){
   if(!consultation.open) consultation.showModal();
   consultation.scrollTop=0;
   if(googleFormUrl) consultationLink.focus({preventScroll:true});
-  else if(!preview) email.focus({preventScroll:true});
+  else if(!preview) $('#book-consult').focus({preventScroll:true});
   else $('#consult-status').focus({preventScroll:true});
 }
 document.querySelectorAll('[data-consult]').forEach(button=>{

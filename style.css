@@ -575,7 +575,9 @@ figcaption span{color:var(--muted);font-size:14px}
 #faq .answers summary{font-size:clamp(17px,1.36vw,24px)}
 .contact-links{display:flex;gap:2em;flex-wrap:wrap}
 #consult-contact a{font-size:clamp(14px,1.35vw,20px);display:flex;align-items:center;justify-content:space-between;gap:6px;padding:1em 0;border-top:1px solid var(--line);color:var(--accent);font-weight:590}
-#consult-contact p{margin:1em 0 1.5em}
+#book-consult{margin-top:20px;width:100%;font-size:clamp(15px,4.2vw,17px);padding:0 12px;gap:8px}
+#draft .learn{color:var(--accent);margin-top:6px}
+#consult-contact p{font-size:15px;margin:1.5em 0 1em}
 #consultation:has(#consult-contact:not([hidden])){width:min(92vw,550px)}
 #consult-contact a:hover{text-decoration:underline}
 #consult-contact a:last-child{padding-bottom:.3em}

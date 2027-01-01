@@ -319,7 +319,7 @@ html[data-palette=paper]:not([data-color]){
   --sheen:color-mix(in srgb,var(--ink) 3%,var(--edge))
 }
 @keyframes loading-sweep{from{background-position:110% 0}to{background-position:-110% 0}}
-.booting :is(#headline .line,.pitch,header nav>a,header nav button,header .pill,.hero-copy .actions button,.scores dd,.scores dt),
+.booting :is(#headline .line,.pitch,header nav>a,header nav button,header .pill,.hero-copy .actions :is(button,a),.scores dd,.scores dt),
 .booting .catalog:empty:before,
 .booting .notebook:has(#chapters:empty):before,
 .track-images img:not([data-image]){
@@ -327,13 +327,13 @@ html[data-palette=paper]:not([data-color]){
   color:transparent;
 }
 @media(prefers-reduced-motion:no-preference){
-  .booting :is(#headline .line,.pitch,header nav>a,header nav button,header .pill,.hero-copy .actions button,.scores dd,.scores dt),
+  .booting :is(#headline .line,.pitch,header nav>a,header nav button,header .pill,.hero-copy .actions :is(button,a),.scores dd,.scores dt),
   .booting .catalog:empty:before,
   .booting .notebook:has(#chapters:empty):before,
   .track-images img:not([data-image]){animation:loading-sweep 1.6s ease-in-out 4}
 }
 .booting :is(#headline em,header nav .icon,header .pill .icon,.hero-copy .actions .icon){visibility:hidden}
-.booting :is(header .pill,.hero-copy .actions button){border-color:transparent;box-shadow:none;border-radius:50px}
+.booting :is(header .pill,.hero-copy .actions :is(button,a)){border-color:transparent;box-shadow:none;border-radius:50px}
 .booting :is(header nav>a,header nav button,.scores dd,.scores dt){border-radius:6px}
 .booting #headline .line{border-radius:.15em;clip-path:inset(.09em 0 round .08em)}
 .booting #headline .line:last-child{--skeleton:color-mix(in srgb,var(--accent) 16%,var(--edge))}

@@ -30,7 +30,7 @@ In Namecheap → Domain List → Manage → Advanced DNS, use the exact records 
 
 Replace the old parking A record resolving to `192.64.119.121` if present (or the root URL Redirect record generating it). Keep unrelated mail and verification records intact. Verify in [Firebase Hosting](https://console.firebase.google.com/project/mastery-tutoring/hosting/sites/mastery-tutoring) and wait for Firebase-managed HTTPS. Optionally attach the www subdomain separately and configure a redirect to the root domain.
 
-Free consultation shows the team email and Instagram until a verified Google Form respondent link is configured. Use `?preview-form` to inspect the disabled draft form locally. The older GitHub Pages workflow is a fallback for testing only, not the chosen production host. Keep Firebase deployment credentials out of source control.
+The homepage, consultation dialog and completed session plan link to the [30-minute Calendly consultation](https://calendly.com/masterytutoringprep/new-meeting). The dialog also offers email and Instagram until a verified Google Form respondent link is configured. Use `?preview-form` to inspect the disabled draft form locally. Keep Firebase deployment credentials out of source control.
 
 ## Compare the homepages
 
